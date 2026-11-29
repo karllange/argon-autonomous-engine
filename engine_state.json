@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "WAITLIST_MODE_KIT_DRAFT_NOT_ON_PAGES",
-    "action_required": "MAKE_REPO_PRIVATE_AND_ROTATE_WEBHOOK",
-    "last_agent_run": "GROK_BOT: Removed vault zips, vault-access, and variant-b. Homepage is a free waitlist. Fixed kit draft is in kit-draft and is not published."
+    "current_status": "REPO_PRIVATE_WEBHOOK_KEPT_OUT_OF_GIT",
+    "action_required": "DISABLE_PREVIOUS_APPS_SCRIPT_DEPLOYMENT",
+    "last_agent_run": "CURSOR: Confirmed the repo is private. Did not commit the rotated Apps Script lead webhook. config.js mode remains sandbox and leadWebhookUrl remains empty."
   }
 }
