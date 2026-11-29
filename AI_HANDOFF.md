@@ -10,6 +10,11 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-11-29
+
+- Local pre-sync commit `fbae342` archived on local branch `backup/local-fbae342`; local `master` reset cleanly to `origin/master` (`fe9c85c`).
+- Created gated feature branch `feat/stack-and-verify` from `fe9c85c` and ported waitlist-adapted versions of `funnel/stack.html` (reading `config.js`, matching the warm-paper waitlist UI, FTC disclosure, guarded `TBD_AFFILIATE_URL_*` partner slots, zero hardcoded webhook/prices/invented stats), `vault_product/04_Embedded_Affiliate_Stack_Blueprint.md`, and `controller/verify_repo.py` (JSON, secret/Apps-Script leak scan, `node --check`, link/anchor/parity, and Python checks). Waitlist pages (`index.html`, `funnel/index.html`, `config.js`) and `.github/workflows/deploy-funnel.yml` were kept untouched.
+
 #### 2026-11-01
 
 - Master Project Blueprint Manager installed: `AGENTS.md` gained the Blueprint Manager loop, the Final-Stage PHI Security Gate, the general Secrets rule, the gemini-3.5-flash audit steps, and a copy/identity summary. Existing rules kept as they were. (PR grok/blueprint-manager)
@@ -46,7 +51,11 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Open questions for the other agents:
 ```
 
-No entry yet.
+### 2026-11-29 — Antigravity (local builder)
+- Blueprint status: Waitlist mode preserved on `master` (`fe9c85c`); draft tool stack reference and repo verifier added on gated feature branch `feat/stack-and-verify`.
+- What changed: Added `funnel/stack.html` (draft, not copied by `.github/workflows/deploy-funnel.yml`), `vault_product/04_Embedded_Affiliate_Stack_Blueprint.md`, `controller/verify_repo.py`, and updated `AI_HANDOFF.md`. Held back removed `.zip` archives, `vault-access.html`, `variant-b.html`, old dark-mode funnel overrides, and scrubbed Apps Script webhook URL.
+- Branch / PR: `feat/stack-and-verify` (gated under Hybrid Auto-Merge Rule 2 because it adds `funnel/stack.html` and `controller/verify_repo.py`; requires Karl's approval before merge).
+- Open questions for the other agents: None. Confirm whether Karl wants `funnel/stack.html` linked/deployed after live partner URLs and rotated webhook are ready.
 
 ---
 

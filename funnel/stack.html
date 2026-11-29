@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARGON — Operator Tool Stack &amp; Partner Links</title>
+  <meta name="description" content="Draft reference list of the tools used across the ARGON workflow, with transparent partner disclosures and placeholder-guarded links." />
+  <meta name="theme-color" content="#F4F1EB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F4F1EB;
+      --card: #FBFAF7;
+      --ink: #1A1916;
+      --ink-soft: #2E2C28;
+      --mute: #5E594F;
+      --line: #DDD6C8;
+      --pill-bg: #ECE7DC;
+      --notice-bg: #F2ECE0;
+      --serif: "Fraunces", Palatino, serif;
+      --sans: "Outfit", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    .header-inner,
+    .wrap {
+      width: min(56rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 241, 235, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 4.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      text-decoration: none;
+      padding: 0.5rem 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      padding: 0.5rem 0.25rem;
+    }
+
+    .nav a:hover { text-decoration: underline; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.1rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+    }
+
+    .btn:focus-visible,
+    .filter-btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2rem;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin: 0 0 0.75rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 560;
+      font-size: clamp(2.1rem, 5.5vw, 3.3rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .lede {
+      margin: 1rem 0 0;
+      max-width: 42rem;
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+    }
+
+    .disclosure {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .disclosure strong { color: var(--ink); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.75rem 0 1.25rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .notice-banner {
+      margin: 0 0 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--notice-bg);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .notice-banner[hidden] { display: none; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+      gap: 1.1rem;
+      padding-bottom: 3rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--mute);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .card h2 {
+      margin: 0.65rem 0 0.25rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 560;
+      letter-spacing: -0.02em;
+    }
+
+    .role {
+      margin: 0 0 0.65rem;
+      font-size: 0.9rem;
+      color: var(--mute);
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .card-footer {
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .tier-note {
+      font-size: 0.84rem;
+      color: var(--mute);
+    }
+
+    .waitlist-banner {
+      margin: 0 0 3.5rem;
+      padding: 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .waitlist-banner h2 {
+      margin: 0 0 0.35rem;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 560;
+      letter-spacing: -0.025em;
+    }
+
+    .waitlist-banner p {
+      margin: 0;
+      max-width: 34rem;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    .site-footer {
+      padding: 0 0 3rem;
+      color: var(--mute);
+      font-size: 0.92rem;
+    }
+
+    .site-footer p { margin: 0.35rem 0; }
+    .site-footer a { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="./index.html">ARGON</a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="./index.html">Waitlist</a>
+        <a href="./stack.html" aria-current="page">Tool Stack</a>
+        <a class="btn" href="./index.html#vault-offer">Join the Early Access Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="stack-heading">
+      <p class="kicker">Draft Reference · Operator Infrastructure</p>
+      <h1 id="stack-heading">Tools behind the ARGON workflow</h1>
+      <p class="lede">
+        A straightforward reference list of the editors, hosting, automation, and checkout tools referenced in our training drafts, separated by workflow stage. Free and open-source defaults are listed first wherever they cover the job.
+      </p>
+
+      <div class="disclosure" role="note" aria-label="Affiliate disclosure">
+        <strong>Disclosure:</strong> Links labeled <strong>Partner slot</strong> are reserved for referral URLs that may pay a commission at no additional cost to you once configured. Links labeled <strong>Direct</strong> carry no referral payout. Unconfigured partner slots stay guarded and point only to the vendor's official site until updated.
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter tools by workflow stage">
+        <button type="button" class="filter-btn is-active" data-stage="ALL">All Stages</button>
+        <button type="button" class="filter-btn" data-stage="RESEARCH">Research</button>
+        <button type="button" class="filter-btn" data-stage="BUILD">Editor &amp; Hosting</button>
+        <button type="button" class="filter-btn" data-stage="AUTOMATION">Automation &amp; Email</button>
+        <button type="button" class="filter-btn" data-stage="CHECKOUT">Checkout &amp; Scripts</button>
+      </div>
+    </section>
+
+    <div id="placeholder-notice" class="notice-banner" role="status" hidden></div>
+
+    <section aria-label="Tool directory">
+      <div id="stack-grid" class="grid"></div>
+    </section>
+
+    <section class="waitlist-banner" aria-labelledby="waitlist-cta-heading">
+      <div>
+        <h2 id="waitlist-cta-heading">Training and toolkit, in progress</h2>
+        <p>The beginner-friendly AI and tech training and toolkit is being rebuilt. Join the free early access waitlist to be notified when it launches.</p>
+      </div>
+      <a class="btn" href="./index.html#vault-offer">Join the Early Access Waitlist</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Questions? Contact <a id="support-email" href="mailto:karl@redoxhealthrevolution.com">karl@redoxhealthrevolution.com</a></p>
+      <p>Digital product and waitlist terms apply. <a href="./index.html">Back to waitlist</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var inFunnel = /\/funnel\//.test(location.pathname);
+      document.write('<script src="' + (inFunnel ? "../config.js" : "config.js") + '"><\/script>');
+    })();
+  </script>
+  <script>
+    (function () {
+      // =====================================================================
+      // CONFIGURABLE PARTNER / AFFILIATE LINKS
+      // Replace any "TBD_AFFILIATE_URL_*" entry with an approved referral URL
+      // and flip is_placeholder to false. Never place secret keys here.
+      // =====================================================================
+      var AFFILIATE_LINKS = {
+        x_grok: {
+          url: "TBD_AFFILIATE_URL_X_GROK",
+          official_url: "https://x.ai/",
+          is_placeholder: true
+        },
+        apify_scraper: {
+          url: "TBD_AFFILIATE_URL_APIFY",
+          official_url: "https://apify.com/",
+          is_placeholder: true
+        },
+        cursor_ide: {
+          url: "TBD_AFFILIATE_URL_CURSOR",
+          official_url: "https://www.cursor.com/",
+          is_placeholder: true
+        },
+        github_pages: {
+          url: "https://pages.github.com/",
+          official_url: "https://pages.github.com/",
+          is_placeholder: false
+        },
+        n8n_automation: {
+          url: "TBD_AFFILIATE_URL_N8N",
+          official_url: "https://n8n.io/",
+          is_placeholder: true
+        },
+        esp_nurture: {
+          url: "TBD_AFFILIATE_URL_ESP",
+          official_url: "https://kit.com/",
+          is_placeholder: true
+        },
+        stripe_links: {
+          url: "https://stripe.com/payments/payment-links",
+          official_url: "https://stripe.com/payments/payment-links",
+          is_placeholder: false
+        },
+        python_stdlib: {
+          url: "https://www.python.org/",
+          official_url: "https://www.python.org/",
+          is_placeholder: false
+        }
+      };
+
+      var STACK_ITEMS = [
+        {
+          id: "x_grok",
+          stage: "RESEARCH",
+          stageLabel: "Research",
+          name: "Grok / X Search",
+          role: "Public thread research",
+          desc: "Used to review recent public discussions and summarize recurring workflow questions before drafting copy.",
+          pricingNote: "Paid X / xAI plan (vendor pricing varies)",
+          linkKind: "Partner slot",
+          ctaLabel: "Visit x.ai"
+        },
+        {
+          id: "apify_scraper",
+          stage: "RESEARCH",
+          stageLabel: "Research",
+          name: "Apify",
+          role: "Structured web data collection",
+          desc: "Optional hosted actors for collecting structured JSON from public feeds without maintaining custom scrapers.",
+          pricingNote: "Free tier + usage-based plans",
+          linkKind: "Partner slot",
+          ctaLabel: "Visit Apify"
+        },
+        {
+          id: "cursor_ide",
+          stage: "BUILD",
+          stageLabel: "Editor & Hosting",
+          name: "Cursor IDE",
+          role: "AI-assisted code editor",
+          desc: "Local editor used alongside repo rules to build and review static HTML, CSS, JavaScript, and Python scripts.",
+          pricingNote: "Free tier or paid Pro plan",
+          linkKind: "Partner slot",
+          ctaLabel: "Visit Cursor"
+        },
+        {
+          id: "github_pages",
+          stage: "BUILD",
+          stageLabel: "Editor & Hosting",
+          name: "GitHub Pages",
+          role: "Static site hosting",
+          desc: "Serves static HTML and config files directly from a repository branch with no monthly page-builder subscription.",
+          pricingNote: "Free for static sites (GitHub terms apply)",
+          linkKind: "Direct",
+          ctaLabel: "Visit GitHub Pages"
+        },
+        {
+          id: "n8n_automation",
+          stage: "AUTOMATION",
+          stageLabel: "Automation & Email",
+          name: "n8n",
+          role: "Webhook routing & workflow automation",
+          desc: "Receives form POST webhooks and routes entries to spreadsheets or email providers without hardcoding secrets client-side.",
+          pricingNote: "Self-hosted or managed Cloud plans",
+          linkKind: "Partner slot",
+          ctaLabel: "Visit n8n"
+        },
+        {
+          id: "esp_nurture",
+          stage: "AUTOMATION",
+          stageLabel: "Automation & Email",
+          name: "Email Service Provider (Kit / Beehiiv / Resend)",
+          role: "Waitlist updates & onboarding email",
+          desc: "Sends waitlist announcements and subscriber follow-ups with unsubscribe compliance built in.",
+          pricingNote: "Starter free tiers available (vendor terms apply)",
+          linkKind: "Partner slot",
+          ctaLabel: "Visit Kit"
+        },
+        {
+          id: "stripe_links",
+          stage: "CHECKOUT",
+          stageLabel: "Checkout & Scripts",
+          name: "Stripe Payment Links",
+          role: "Hosted checkout links",
+          desc: "Hosted payment pages configured via public Payment Links in config.js when paid enrollment is open. No secret keys in client code.",
+          pricingNote: "Standard Stripe processing fees",
+          linkKind: "Direct",
+          ctaLabel: "Visit Stripe Payment Links"
+        },
+        {
+          id: "python_stdlib",
+          stage: "CHECKOUT",
+          stageLabel: "Checkout & Scripts",
+          name: "Python 3 Standard Library",
+          role: "Local telemetry review scripts",
+          desc: "Runs local JSON validation and threshold checks with zero third-party packages required.",
+          pricingNote: "Free & open source",
+          linkKind: "Direct",
+          ctaLabel: "Visit Python.org"
+        }
+      ];
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getConfig() {
+        return (window.ARGON_CONFIG && typeof window.ARGON_CONFIG === "object")
+          ? window.ARGON_CONFIG
+          : {};
+      }
+
+      function syncSupportEmail() {
+        var supportEl = document.getElementById("support-email");
+        var email = (getConfig().SUPPORT_EMAIL || "").trim();
+        if (supportEl && email) {
+          supportEl.textContent = email;
+          supportEl.href = "mailto:" + email;
+        }
+      }
+
+      function sendClickTelemetry(toolId, stage) {
+        var webhook = (getConfig().leadWebhookUrl || "").trim();
+        if (!webhook) return;
+
+        var params = new URLSearchParams(window.location.search);
+        try {
+          fetch(webhook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              event: "tool_stack_click",
+              tool_id: toolId,
+              stage: stage,
+              timestamp: new Date().toISOString(),
+              utm_source: params.get("utm_source") || ""
+            }),
+            keepalive: true
+          }).catch(function () {});
+        } catch (err) {
+          // Never block navigation if telemetry fails.
+        }
+      }
+
+      function showPlaceholderNotice(item, cfg) {
+        var banner = document.getElementById("placeholder-notice");
+        if (!banner) return;
+        banner.hidden = false;
+        banner.innerHTML =
+          "<strong>Partner slot not configured yet (" + escapeHtml(item.name) + "):</strong> " +
+          "Slot <code>" + escapeHtml(cfg.url) + "</code> is still a placeholder in <code>funnel/stack.html</code>. " +
+          'Open the official site directly: <a href="' + escapeHtml(cfg.official_url) +
+          '" target="_blank" rel="noopener noreferrer">' + escapeHtml(cfg.official_url) + "</a>";
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function renderCards(activeStage) {
+        var grid = document.getElementById("stack-grid");
+        var list = activeStage === "ALL"
+          ? STACK_ITEMS
+          : STACK_ITEMS.filter(function (item) { return item.stage === activeStage; });
+
+        grid.innerHTML = list.map(function (item) {
+          var cfg = AFFILIATE_LINKS[item.id] || { url: "#", official_url: "#", is_placeholder: true };
+          var pending = cfg.is_placeholder || String(cfg.url).indexOf("TBD_") === 0;
+          var href = pending ? cfg.official_url : cfg.url;
+          var relAttr = item.linkKind === "Partner slot" && !pending
+            ? "noopener noreferrer sponsored"
+            : "noopener noreferrer";
+          var statusPill = pending ? "TBD slot" : item.linkKind;
+
+          return (
+            '<article class="card">' +
+              '<div>' +
+                '<div class="card-meta">' +
+                  '<span>' + escapeHtml(item.stageLabel) + '</span>' +
+                  '<span class="pill">' + escapeHtml(statusPill) + '</span>' +
+                '</div>' +
+                '<h2>' + escapeHtml(item.name) + '</h2>' +
+                '<p class="role">' + escapeHtml(item.role) + '</p>' +
+                '<p class="desc">' + escapeHtml(item.desc) + '</p>' +
+              '</div>' +
+              '<div class="card-footer">' +
+                '<div class="tier-note">' + escapeHtml(item.pricingNote) + '</div>' +
+                '<a class="btn btn-outline" href="' + escapeHtml(href) + '" target="_blank" rel="' + relAttr + '" data-tool-id="' + escapeHtml(item.id) + '" data-stage="' + escapeHtml(item.stage) + '">' +
+                  escapeHtml(item.ctaLabel) +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        grid.querySelectorAll("a[data-tool-id]").forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            var toolId = link.getAttribute("data-tool-id");
+            var stage = link.getAttribute("data-stage");
+            var cfg = AFFILIATE_LINKS[toolId];
+            var item = STACK_ITEMS.find(function (entry) { return entry.id === toolId; });
+            sendClickTelemetry(toolId, stage);
+            if (cfg && item && (cfg.is_placeholder || String(cfg.url).indexOf("TBD_") === 0)) {
+              event.preventDefault();
+              showPlaceholderNotice(item, cfg);
+            }
+          });
+        });
+      }
+
+      function bindFilters() {
+        var buttons = document.querySelectorAll(".filter-btn");
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var stage = btn.getAttribute("data-stage") || "ALL";
+            buttons.forEach(function (other) {
+              other.classList.toggle("is-active", other === btn);
+            });
+            renderCards(stage);
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        syncSupportEmail();
+        renderCards("ALL");
+        bindFilters();
+      });
+    })();
+  </script>
+</body>
+</html>
