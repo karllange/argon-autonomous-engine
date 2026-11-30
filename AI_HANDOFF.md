@@ -12,6 +12,7 @@ Every agent updates this section at the end of each session.
 
 #### 2026-11-29
 
+- Pages deploy now injects the GitHub Actions secret `LEAD_WEBHOOK_URL` into the deployed `config.js` only. The git copy stays `leadWebhookUrl: ""` and `mode` stays `"sandbox"`. No webhook URL is written in this file. The workflow publishes a Pages artifact and does not commit the injected file. Karl still has to create the `LEAD_WEBHOOK_URL` secret and set Pages to build with GitHub Actions. The Pages site API returned 404 before this change, so the source may still need that switch.
 - Confirmed `karllange/argon-autonomous-engine` is private. A rotated Apps Script lead-webhook URL was supplied for `config.js` and was not committed. `leadWebhookUrl` stays `""`. `mode` stays `"sandbox"`. The URL is not written here. `controller/verify_repo.py` rejects `script.google.com/macros` URLs, and `.github/workflows/deploy-funnel.yml` publishes `config.js` to GitHub Pages, so a value in that file is public even when the repo is private.
 - Local pre-sync commit `fbae342` archived on local branch `backup/local-fbae342`; local `master` reset cleanly to `origin/master` (`fe9c85c`).
 - Created gated feature branch `feat/stack-and-verify` from `fe9c85c` and ported waitlist-adapted versions of `funnel/stack.html` (reading `config.js`, matching the warm-paper waitlist UI, FTC disclosure, guarded `TBD_AFFILIATE_URL_*` partner slots, zero hardcoded webhook/prices/invented stats), `vault_product/04_Embedded_Affiliate_Stack_Blueprint.md`, and `controller/verify_repo.py` (JSON, secret/Apps-Script leak scan, `node --check`, link/anchor/parity, and Python checks). Waitlist pages (`index.html`, `funnel/index.html`, `config.js`) and `.github/workflows/deploy-funnel.yml` were kept untouched.
@@ -22,14 +23,14 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Repo is private. The rotated Apps Script URL stays out of git and out of this file. Karl should disable the previous Apps Script deployment if it is still active. `config.js` `leadWebhookUrl` remains empty.
+- Create the GitHub Actions secret `LEAD_WEBHOOK_URL` and merge the gated Pages workflow. The value stays out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Disable the previous Apps Script deployment if it still accepts posts. The deployed `config.js` is public to anyone who loads the site.
 - Karl's decisions before live Stripe: refund policy text, live Payment Links, and pricing for the new training.
 - `kit-draft/` is a draft and is not linked from the site or published to Pages. It is not ready as a paid deliverable.
 - Open audit items in Section 2.
 
 ### Next Immediate Micro-Step
 
-- [Mac/PC Deep Build] Karl disables the previous Apps Script deployment if it still accepts posts. Do not paste the replacement URL into `config.js` or this file. `mode` stays `"sandbox"`.
+- [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL`, set GitHub Pages to deploy from GitHub Actions, and merge `feat/inject-webhook-secret`. Do not paste the URL into the repo.
 - [Phone-Friendly] Karl decides the refund policy wording and price point, so the agent can draft copy that uses only those facts.
 
 ### Gemini Review Log
@@ -51,6 +52,12 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Branch / PR:
 - Open questions for the other agents:
 ```
+
+### 2026-11-29 — Cursor Composer
+- Blueprint status: Waitlist mode unchanged. `mode` remains `"sandbox"`. The lead webhook is injected at Pages deploy time from `secrets.LEAD_WEBHOOK_URL` and is not stored in git.
+- What changed: `.github/workflows/deploy-funnel.yml` builds the public site in the runner temp directory, replaces the empty `leadWebhookUrl` in that copy only, and deploys with the Pages artifact actions. It no longer commits a `gh-pages` tree. `config.js` in git still has an empty `leadWebhookUrl`. `AI_HANDOFF.md` and `engine_state.json` updated. The secret value is not recorded here.
+- Branch / PR: `feat/inject-webhook-secret` (gated: workflow, `config.js` comment, and `engine_state.json`).
+- Open questions for the other agents: Karl must create the `LEAD_WEBHOOK_URL` Actions secret and confirm Pages builds from GitHub Actions. The live `config.js` will expose that URL to visitors because the browser posts to it.
 
 ### 2026-11-29 — Cursor Composer
 - Blueprint status: Waitlist mode unchanged. Repo is private. Lead capture is not wired to the rotated Apps Script deployment.
