@@ -8,43 +8,95 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   sync-pages:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      # Publish the waitlist only. A full replace of gh-pages drops
-      # vault-access, variant-b, and the zip downloads on the next deploy.
-      # Public: config.js and the homepage.
+      # Publish the waitlist only.
+      # Public artifact: config.js and the homepage.
       # Not public: engine_state.json, AGENTS.md, AI_HANDOFF.md, marketing/,
       # controller/, scout/, creatives/, vault_product/, .cursor/, market intel.
-      - name: Publish public funnel files only
+      #
+      # leadWebhookUrl stays empty in git. The repository secret LEAD_WEBHOOK_URL
+      # is written into the Pages artifact only and is never committed.
+      - name: Assemble public site
+        env:
+          LEAD_WEBHOOK_URL: ${{ secrets.LEAD_WEBHOOK_URL }}
+          PUBLIC_DIR: ${{ runner.temp }}/argon-public
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "$PUBLIC_DIR/funnel"
+          cp -f config.js "$PUBLIC_DIR/config.js"
+          cp -f funnel/index.html "$PUBLIC_DIR/funnel/index.html"
+          cp -f funnel/index.html "$PUBLIC_DIR/index.html"
+          cp -f robots.txt "$PUBLIC_DIR/robots.txt"
+          touch "$PUBLIC_DIR/.nojekyll"
 
-          STAGE="$(mktemp -d)"
-          mkdir -p "$STAGE/funnel"
-          cp -f config.js "$STAGE/config.js"
-          cp -f funnel/index.html "$STAGE/funnel/index.html"
-          cp -f funnel/index.html "$STAGE/index.html"
-          cp -f robots.txt "$STAGE/robots.txt"
-          touch "$STAGE/.nojekyll"
+          python3 - << 'PY'
+          import json
+          import os
+          import pathlib
+          import re
+          import sys
 
-          git fetch origin gh-pages
-          git checkout gh-pages
-          git rm -rf . >/dev/null
-          git clean -fdx
-          cp -a "$STAGE/." .
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "deploy(pages): publish public funnel files only"
-            git push origin gh-pages
-          fi
+          url = os.environ.get("LEAD_WEBHOOK_URL", "").strip()
+          if not url:
+              print("GitHub secret LEAD_WEBHOOK_URL is empty. Refusing to publish.", file=sys.stderr)
+              sys.exit(1)
+
+          path = pathlib.Path(os.environ["PUBLIC_DIR"]) / "config.js"
+          text = path.read_text(encoding="utf-8")
+          literal = json.dumps(url)
+          new, count = re.subn(
+              r'leadWebhookUrl:\s*""',
+              "leadWebhookUrl: " + literal,
+              text,
+              count=1,
+          )
+          if count != 1:
+              print("config.js leadWebhookUrl placeholder was not found.", file=sys.stderr)
+              sys.exit(1)
+          path.write_text(new, encoding="utf-8")
+          print("Injected LEAD_WEBHOOK_URL into the Pages artifact. Value not logged.")
+          PY
+
+          python3 - << 'PY'
+          import pathlib
+          import re
+          import sys
+
+          source = pathlib.Path("config.js").read_text(encoding="utf-8")
+          if not re.search(r'leadWebhookUrl:\s*""', source):
+              print("Source config.js leadWebhookUrl is no longer empty.", file=sys.stderr)
+              sys.exit(1)
+          if "https://script.google.com/macros/s/" in source:
+              print("Source config.js contains a forbidden webhook URL.", file=sys.stderr)
+              sys.exit(1)
+          print("Source config.js still has an empty leadWebhookUrl.")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/argon-public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

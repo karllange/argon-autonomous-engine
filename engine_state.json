@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "REPO_PRIVATE_WEBHOOK_KEPT_OUT_OF_GIT",
-    "action_required": "DISABLE_PREVIOUS_APPS_SCRIPT_DEPLOYMENT",
-    "last_agent_run": "CURSOR: Confirmed the repo is private. Did not commit the rotated Apps Script lead webhook. config.js mode remains sandbox and leadWebhookUrl remains empty."
+    "current_status": "PAGES_INJECTS_LEAD_WEBHOOK_FROM_SECRET",
+    "action_required": "SET_ACTIONS_SECRET_LEAD_WEBHOOK_URL_AND_MERGE_WORKFLOW",
+    "last_agent_run": "CURSOR: deploy-funnel.yml injects secrets.LEAD_WEBHOOK_URL into the Pages artifact only. Git leadWebhookUrl stays empty. mode stays sandbox."
   }
 }

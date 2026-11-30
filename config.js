@@ -9,9 +9,9 @@
  * Only public Payment Links belong here.
  * Never put Stripe secret keys (sk_live_ / sk_test_) or restricted keys (rk_) in this file.
  *
- * leadWebhookUrl stays empty. Do not commit an Apps Script URL.
- * Rotate that deployment if a URL was committed before. Store the new one
- * outside the repo, or accept that any value placed here is public.
+ * leadWebhookUrl stays empty in git. Do not commit an Apps Script URL.
+ * The Pages workflow injects the LEAD_WEBHOOK_URL repository secret into
+ * the deployed copy only. mode stays "sandbox" until Karl sets it to "live".
  */
 (function () {
   var live = {
