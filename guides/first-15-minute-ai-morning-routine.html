@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your First 15-Minute AI Morning Routine — ARGON</title>
+  <meta name="description" content="A beginner routine for inbox, calendar, and daily priorities. No coding. The chat does not open your accounts, and this page does not send email." />
+  <link rel="canonical" href="https://karllange.github.io/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html" />
+  <meta name="theme-color" content="#F4F1EB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F4F1EB;
+      --card: #FBFAF7;
+      --ink: #1A1916;
+      --ink-soft: #2E2C28;
+      --mute: #5E594F;
+      --line: #DDD6C8;
+      --serif: "Fraunces", Palatino, serif;
+      --sans: "Outfit", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    a { color: inherit; }
+
+    .header-inner,
+    .wrap {
+      width: min(42rem, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 241, 235, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 4.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      padding: 0.4rem 0;
+    }
+
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+    .nav a:hover { text-decoration: underline; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .hero { padding: 2.75rem 0 0.5rem; }
+
+    .kicker {
+      margin: 0 0 0.7rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 560;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.08;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .lede, p, li { color: var(--ink-soft); }
+    .lede { margin: 1rem 0 0; font-size: 1.08rem; }
+    p { margin: 0.75rem 0 0; }
+
+    ol, ul { margin: 0.75rem 0 0; padding-left: 1.2rem; }
+    li { margin: 0.55rem 0; }
+    li strong { color: var(--ink); }
+
+    .copy-block {
+      margin: 1rem 0 0;
+      padding: 1rem 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      white-space: pre-wrap;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    .note {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+    }
+
+    .next-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      margin: 0.6rem 0 2.5rem;
+    }
+
+    .next-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: underline;
+      color: var(--ink);
+    }
+
+    .site-footer {
+      padding: 0 0 3rem;
+      color: var(--mute);
+      font-size: 0.92rem;
+    }
+
+    .site-footer p { margin: 0.35rem 0; }
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html">ARGON</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./first-15-minute-ai-morning-routine.html" aria-current="page">Morning routine</a>
+        <a href="./spot-fake-ai-tools.html">Spot fake tools</a>
+        <a href="../funnel/stack.html">Tool stack</a>
+        <a class="btn" href="../index.html#vault-offer">Join the Early Access Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <header class="hero">
+        <p class="kicker">Free guide · No coding</p>
+        <h1>Your First 15-Minute AI Morning Routine (Inbox, Calendar &amp; Daily Priorities Without Coding)</h1>
+        <p class="lede">Use any chat tool you already have, including a free one. You type today's facts. It sorts them. You decide what to do. It cannot see your inbox or your calendar unless you paste the words yourself.</p>
+      </header>
+
+      <h2>What you need</h2>
+      <ul>
+        <li>A chat box open in the browser. You do not install anything.</li>
+        <li>Your inbox open in another tab. You will read subject lines yourself.</li>
+        <li>Your calendar open, or a note of today's times.</li>
+        <li>A place to write three lines at the end. Paper is fine.</li>
+      </ul>
+
+      <h2>What you do not share</h2>
+      <div class="note">
+        <p>Do not paste passwords, bank numbers, or medical details. Do not paste a full message from someone else if it is private. Subject lines and your own task list are enough.</p>
+      </div>
+      <ul>
+        <li>The chat will not open your email.</li>
+        <li>It will not send a reply.</li>
+        <li>It will not change your calendar.</li>
+        <li>This page does not send you an email.</li>
+      </ul>
+
+      <h2>The 15 minutes</h2>
+      <ol>
+        <li><strong>Minute 0 to 2.</strong> Open a new chat. Tell it you will paste three short lists and that it should not invent appointments. If it starts writing a plan before you paste anything, stop and paste the lists first.</li>
+        <li><strong>Minute 2 to 6. Inbox.</strong> Read the subject lines yourself. Copy five to ten of them. Skip anything that shows an account number or a private health note. Ask which ones look like they need a reply today, which can wait, and which look like ads. You still open the messages you choose.</li>
+        <li><strong>Minute 6 to 10. Calendar.</strong> Type today's events in plain sentences, with the times. Ask it to point out overlaps and any gap that is too short to be useful. If it names a meeting you did not type, ignore that line. It cannot see the calendar.</li>
+        <li><strong>Minute 10 to 14. Priorities.</strong> Type the three things you hoped to finish. Ask it to order them so they fit the day you typed. Then pick the order yourself. Change it if the first task is the one that matters.</li>
+        <li><strong>Minute 14 to 15.</strong> Write the final order where you will see it. Close the chat. Do the first thing.</li>
+      </ol>
+
+      <h2>Words you can copy</h2>
+      <p>Replace the sample lines with your own. These lines are made up.</p>
+      <pre class="copy-block">Here is my morning. Please do not invent appointments.
+
+Inbox subject lines:
+1. Question about Thursday's meeting time
+2. Receipt from the hardware store
+3. School newsletter for Friday
+4. Ad: shoes on sale
+
+Calendar, in my own words:
+- 9:00 to 9:30 appointment
+- 12:00 lunch
+- Open afternoon
+
+Three things I hoped to finish today:
+1. Reply about Thursday's meeting
+2. Pay the electric bill
+3. Walk for 20 minutes
+
+Please sort the inbox into: reply today, can wait, looks like an ad.
+Then point out any tight spot on the calendar.
+Then order the three tasks. I will pick the final order.</pre>
+
+      <h2>If the answer is wrong</h2>
+      <p>Read it against the lists you pasted. A confident sentence is not a fact. If a task is missing, add it back. If a time looks wrong, trust the calendar tab, not the chat.</p>
+      <p>You can run this again tomorrow with a new chat. You do not need a special account on this site to do that.</p>
+
+      <h2>Where to go next</h2>
+      <p>The next guide is a checklist for telling a useful tool from a page that only sells a feeling. The tool stack is a list of software named in the training drafts. The waitlist is optional.</p>
+      <div class="next-links">
+        <a href="./spot-fake-ai-tools.html">How to Spot Fake AI Tools vs. Real Time-Savers</a>
+        <a href="../funnel/stack.html">Embedded Affiliate Stack (tool list)</a>
+        <a href="../index.html#vault-offer">Join the Early Access Waitlist</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Questions? Contact <a id="support-email" href="mailto:karl@redoxhealthrevolution.com">karl@redoxhealthrevolution.com</a></p>
+      <p>Digital product and waitlist terms apply. <a href="../index.html">Back to the homepage</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var path = location.pathname;
+      var src = "config.js";
+      if (/\/funnel\//.test(path) || /\/guides\//.test(path)) src = "../config.js";
+      document.write('<script src="' + src + '"><\/script>');
+    })();
+  </script>
+  <script>
+    (function () {
+      var support = document.getElementById("support-email");
+      try {
+        var supportEmail = (window.ARGON_CONFIG && window.ARGON_CONFIG.SUPPORT_EMAIL) || "";
+        if (support && supportEmail) {
+          support.textContent = supportEmail;
+          support.href = "mailto:" + supportEmail;
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>

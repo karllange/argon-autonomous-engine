@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ARGON — Operator Tool Stack &amp; Partner Links</title>
   <meta name="description" content="Draft reference list of the tools used across the ARGON workflow, with transparent partner disclosures and placeholder-guarded links." />
+  <link rel="canonical" href="https://karllange.github.io/argon-autonomous-engine/funnel/stack.html" />
   <meta name="theme-color" content="#F4F1EB" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,6 +66,9 @@
       font-family: var(--serif);
       font-size: 1.15rem;
       text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       padding: 0.5rem 0;
     }
 
@@ -79,8 +83,13 @@
       text-decoration: none;
       font-size: 0.95rem;
       color: var(--ink-soft);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       padding: 0.5rem 0.25rem;
     }
+
+    .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
 
     .nav a:hover { text-decoration: underline; }
 
@@ -294,6 +303,43 @@
       font-size: 0.96rem;
     }
 
+    .guide-links {
+      margin: 0 0 1.5rem;
+      padding: 1.35rem 1.35rem 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+    }
+
+    .guide-links h2 {
+      margin: 0 0 0.4rem;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 560;
+      letter-spacing: -0.025em;
+    }
+
+    .guide-links p {
+      margin: 0 0 0.75rem;
+      color: var(--ink-soft);
+    }
+
+    .guide-links a {
+      min-height: 44px;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      text-decoration: underline;
+      overflow-wrap: break-word;
+    }
+
+    .nav .btn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+
     .site-footer {
       padding: 0 0 3rem;
       color: var(--mute);
@@ -301,16 +347,23 @@
     }
 
     .site-footer p { margin: 0.35rem 0; }
-    .site-footer a { text-decoration: underline; }
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="./index.html">ARGON</a>
-      <nav class="nav" aria-label="Primary Navigation">
+      <nav class="nav" aria-label="Primary">
+        <a href="../guides/first-15-minute-ai-morning-routine.html">Morning routine</a>
+        <a href="../guides/spot-fake-ai-tools.html">Spot fake tools</a>
+        <a href="./stack.html" aria-current="page">Tool stack</a>
         <a href="./index.html">Waitlist</a>
-        <a href="./stack.html" aria-current="page">Tool Stack</a>
         <a class="btn" href="./index.html#vault-offer">Join the Early Access Waitlist</a>
       </nav>
     </div>
@@ -343,10 +396,17 @@
       <div id="stack-grid" class="grid"></div>
     </section>
 
+    <section class="guide-links" aria-labelledby="free-guides-heading">
+      <h2 id="free-guides-heading">Free beginner guides</h2>
+      <p>Start here if you are new. These pages do not ask you to code. The waitlist form does not send you an email.</p>
+      <a href="../guides/first-15-minute-ai-morning-routine.html">Your First 15-Minute AI Morning Routine (Inbox, Calendar &amp; Daily Priorities Without Coding)</a>
+      <a href="../guides/spot-fake-ai-tools.html">How to Spot Fake AI Tools vs. Real Time-Savers (A Beginner's Checklist)</a>
+    </section>
+
     <section class="waitlist-banner" aria-labelledby="waitlist-cta-heading">
       <div>
         <h2 id="waitlist-cta-heading">Training and toolkit, in progress</h2>
-        <p>The beginner-friendly AI and tech training and toolkit is being rebuilt. Join the free early access waitlist to be notified when it launches.</p>
+        <p>The beginner-friendly AI and tech training and toolkit is being rebuilt. You can join the free waitlist. The form saves an email address. It does not send a message by itself.</p>
       </div>
       <a class="btn" href="./index.html#vault-offer">Join the Early Access Waitlist</a>
     </section>

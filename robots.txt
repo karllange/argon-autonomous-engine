@@ -1,2 +1,8 @@
 User-agent: *
+Allow: /
+
+# kit-draft is not published by the Pages workflow.
+# This rule matters only if a later setup serves the whole branch.
 Disallow: /kit-draft/
+
+Sitemap: https://karllange.github.io/argon-autonomous-engine/sitemap.xml

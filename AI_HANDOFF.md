@@ -10,6 +10,12 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-03
+
+- Grok Bot on `grok/argon-funnel-overhaul` (pull request open, not merged, auto-merge not enabled). Added two beginner guides, linked them from the homepage, the waitlist modal, and `funnel/stack.html`, and taught the Pages workflow to publish the stack, the guides, `llms.txt`, `sitemap.xml`, and `robots.txt`.
+- `config.js` in git still has `leadWebhookUrl: ""` and `mode: "sandbox"`. No webhook URL was written into the repo or this file.
+- Waitlist confirmation no longer says the form will send a message.
+
 #### 2026-11-29
 
 - Pages deploy now injects the GitHub Actions secret `LEAD_WEBHOOK_URL` into the deployed `config.js` only. The git copy stays `leadWebhookUrl: ""` and `mode` stays `"sandbox"`. No webhook URL is written in this file. The workflow publishes a Pages artifact and does not commit the injected file. Karl still has to create the `LEAD_WEBHOOK_URL` secret and set Pages to build with GitHub Actions. The Pages site API returned 404 before this change, so the source may still need that switch.
@@ -23,15 +29,17 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Create the GitHub Actions secret `LEAD_WEBHOOK_URL` and merge the gated Pages workflow. The value stays out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Disable the previous Apps Script deployment if it still accepts posts. The deployed `config.js` is public to anyone who loads the site.
-- Karl's decisions before live Stripe: refund policy text, live Payment Links, and pricing for the new training.
-- `kit-draft/` is a draft and is not linked from the site or published to Pages. It is not ready as a paid deliverable.
+- Karl reviews the open pull request from `grok/argon-funnel-overhaul`. It changes served HTML and the Pages workflow, so it waits. Do not auto-merge it from an agent.
+- The live Pages `config.js` is already a deployed copy with a non-empty lead address (an Apps Script host is present). The value is not written here. Git `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Anyone who loads the site can read the deployed address. Disable the old deployment if it should stop accepting posts.
+- Karl's decisions before any checkout button: refund policy text, live Payment Links, and whether checkout should return at all. Live slots in `config.js` are blank. The upsell slot is blank. These pages do not render a buy button.
+- Five partner slots on `funnel/stack.html` are still placeholders (`TBD_AFFILIATE_URL_*`).
+- `kit-draft/`, `vault_product/`, this file, and `engine_state.json` are still tracked. They are not in the Pages artifact. Current git history was not rewritten. Karl decides if any of those files should leave the public repo in a later change.
 - Open audit items in Section 2.
 
 ### Next Immediate Micro-Step
 
-- [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL`, set GitHub Pages to deploy from GitHub Actions, and merge `feat/inject-webhook-secret`. Do not paste the URL into the repo.
-- [Phone-Friendly] Karl decides the refund policy wording and price point, so the agent can draft copy that uses only those facts.
+- [Phone-Friendly] Review the open pull request. Merge it only if the guides and the tool stack look right. Do not paste a webhook URL into the repo.
+- [Mac/PC Deep Build] If checkout should come back, paste live Payment Links into `config.js` and decide the refund line first. Those slots are still blank.
 
 ### Gemini Review Log
 
@@ -87,6 +95,20 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Untested:
 - Screenshots:
 ```
+
+### 2026-12-03 — Grok Bot
+
+- Pages checked: local build of `/`, `/funnel/index.html`, `/funnel/stack.html`, `/guides/first-15-minute-ai-morning-routine.html`, and `/guides/spot-fake-ai-tools.html` at 1440×900, 390×844, and 320×700. Live site checked with headers only: homepage 200, `funnel/stack.html` 404, `robots.txt` `Content-Type: text/plain; charset=utf-8`. No card number was entered. No Pay button exists on these pages.
+- Priority findings:
+  1. Webhook injection is working and the URL is not in git. Tracked `config.js` still has an empty `leadWebhookUrl`. The workflow writes `secrets.LEAD_WEBHOOK_URL` into the Pages copy only, and refuses to publish if that secret is empty. A local assemble with a placeholder address injected one replacement and left the git file empty. The live Pages `config.js` is non-empty and contains an Apps Script host. The value was not copied. Current git history (master and `gh-pages`) has no Apps Script deployment URL. The `gh-pages` branch copy of `config.js` is still the empty file; the live site is the Actions artifact.
+  2. `funnel/stack.html` was in the repo after PR #14 and was not copied by the Pages workflow, so the live URL 404s. This branch publishes it, plus the two guides, `llms.txt`, `sitemap.xml`, and `robots.txt`. The workflow cannot set a custom Content-Type. Pages already serves `.txt` as `text/plain` (`robots.txt` on the live site). `llms.txt` uses that same extension.
+  3. The waitlist form still posts to `leadWebhookUrl` from `config.js` only. Confirmation copy no longer says the form will email anyone. With an empty address the form keeps the email and asks for a retry. A local placeholder post returned the new confirmation and did not leave the site.
+  4. Stripe: `mode` is `"sandbox"`. The two sandbox Payment Links in `config.js` returned HTTP 200 on a header request. `paymentLinks.live.core97`, `bundle394`, and `upsell297` are empty. `paymentLinks.sandbox.upsell297` is empty. No page calls `checkoutUrl()` or links to `buy.stripe.com`. The stack card "Visit Stripe Payment Links" goes to Stripe's own payment-links page. No checkout button was added.
+  5. Partner slots `TBD_AFFILIATE_URL_X_GROK`, `APIFY`, `CURSOR`, `N8N`, and `ESP` still stop on the page and show the official site. Direct links for GitHub Pages, Stripe's docs, and Python are real official URLs.
+  6. Internal links among the homepage, the funnel copy, the stack, and both guides resolved. No horizontal overflow at the three widths. Header, guide, stack, and footer controls measured at least 44px tall. The narrow stack header wraps to about 242px. It does not overflow.
+  7. Hygiene: no Stripe secret key, publishable key, GitHub token, or private key in the current tree or the nine reachable commits. `.gitignore` was missing and now ignores env files, key files, and local scratch directories. Nothing already tracked was deleted. `vault_product/`, `kit-draft/`, `engine_state.json`, `AI_HANDOFF.md`, `creatives/`, `scout/`, and `marketing/` stay in git and stay out of the Pages artifact. `AGENTS.md` already names a clinic email domain in the PHI lockout section. That string was not copied here and the file was not rewritten. History was not rewritten.
+- Untested: a real lead delivery to the live address (the local test posted only to a local placeholder). Whether the live address still accepts posts. Stripe Pay, card entry, and success URLs. Live-mode Payment Links, because they are blank. The gemini-3.5-flash review script was not available in this environment, so that review did not run. This pull request stays open for Karl.
+- Screenshots: attached to the pull request, not committed.
 
 ### 2026-11-01 — Gemini API Compliance Approved (gemini-3.5-flash)
 

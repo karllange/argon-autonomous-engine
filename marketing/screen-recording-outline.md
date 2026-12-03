@@ -75,7 +75,7 @@ Do one small docs note, not a redesign of the live page. A live-page edit would 
 
 - Restate the path in one sentence: phone instruction, `grok/*` branch, pull request, Gemini review, merge only when the rules allow, then Pages updates the waitlist.
 - Invite people to the waitlist. Read the button label: "Join the Early Access Waitlist".
-- Read the confirmation they see after a successful submit: "You're on the list! We'll notify you when the new training & toolkit launches".
+- Read the confirmation they see after a successful submit: "You're on the list. This form does not send you an email."
 - If the form fails, say the email stays on screen and the page asks them to try again. Do not promise the form always succeeds.
 - Point at the footer line "Digital product and waitlist terms apply." Do not add a refund or a guarantee.
 - Stop. Do not name a price.

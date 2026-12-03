@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "PAGES_INJECTS_LEAD_WEBHOOK_FROM_SECRET",
-    "action_required": "SET_ACTIONS_SECRET_LEAD_WEBHOOK_URL_AND_MERGE_WORKFLOW",
-    "last_agent_run": "CURSOR: deploy-funnel.yml injects secrets.LEAD_WEBHOOK_URL into the Pages artifact only. Git leadWebhookUrl stays empty. mode stays sandbox."
+    "current_status": "GUIDES_AND_STACK_READY_FOR_KARL_REVIEW",
+    "action_required": "KARL_REVIEW_OPEN_PR_DO_NOT_AUTOMERGE",
+    "last_agent_run": "GROK: beginner guides and tool stack wired for Pages. Git leadWebhookUrl stays empty. mode stays sandbox. PR not merged."
   }
 }
