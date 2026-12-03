@@ -1,0 +1,23 @@
+# Local secrets. Never commit these.
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+client_secret*.json
+secrets/
+.secrets/
+
+# Local scratch and private notes.
+scratch/
+private/
+tmp/
+*.local.md
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db

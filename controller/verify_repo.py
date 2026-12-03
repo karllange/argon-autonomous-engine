@@ -8,7 +8,7 @@ Checks the current origin/master waitlist architecture and gated drafts:
   2. Secret & scrubbed-webhook leak scan across tracked files (no sk_live_,
      sk_test_, rk_, whsec_, GEMINI_API_KEY, or Google Apps Script webhook URLs).
   3. JavaScript syntax via `node --check` on config.js and inline <script>
-     blocks in index.html, funnel/index.html, and funnel/stack.html.
+     blocks in the homepage, the tool stack, and the beginner guides.
   4. HTML integrity: index.html vs funnel/index.html byte parity, duplicate ID
      check, local relative link & fragment anchor resolution.
   5. AGENTS.md copy guardrails on draft stack assets (no "pain" in headings).
@@ -50,6 +50,8 @@ HTML_FILES = [
     "index.html",
     "funnel/index.html",
     "funnel/stack.html",
+    "guides/first-15-minute-ai-morning-routine.html",
+    "guides/spot-fake-ai-tools.html",
 ]
 
 PYTHON_FILES = [
@@ -72,6 +74,7 @@ class HtmlInspector(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: List[str] = []
         self.hrefs: List[str] = []
+        self.root_hrefs: List[Tuple[str, str]] = []
         self.scripts: List[str] = []
         self.headings: List[str] = []
         self._in_script = False
@@ -84,7 +87,14 @@ class HtmlInspector(HTMLParser):
         el_id = attr_map.get("id")
         if el_id:
             self.ids.append(el_id)
-        if tag in ("a", "link") and attr_map.get("href"):
+        if tag == "a":
+            href = attr_map.get("href") or ""
+            root_href = attr_map.get("data-root-href") or ""
+            if root_href:
+                self.root_hrefs.append((href, root_href))
+            elif href:
+                self.hrefs.append(href)
+        elif tag == "link" and attr_map.get("href"):
             self.hrefs.append(attr_map["href"] or "")
         if tag == "script" and not attr_map.get("src"):
             self._in_script = True
@@ -179,6 +189,7 @@ def verify_html_and_js(errors: List[str], warnings: List[str]) -> None:
 
     ids_by_file: Dict[Path, Set[str]] = {}
     hrefs_by_file: Dict[Path, List[str]] = {}
+    root_hrefs_by_file: Dict[Path, List[Tuple[str, str]]] = {}
 
     for rel in HTML_FILES:
         path = ROOT_DIR / rel
@@ -196,13 +207,13 @@ def verify_html_and_js(errors: List[str], warnings: List[str]) -> None:
                 errors.append(f"{rel}: duplicate id='{el_id}'")
             seen.add(el_id)
 
-        if rel == "funnel/stack.html":
-            for heading in inspector.headings:
-                if re.search(r"\bpain\b", heading, re.IGNORECASE):
-                    errors.append(f"{rel}: AGENTS.md prohibits 'pain' in heading '{heading}'")
+        for heading in inspector.headings:
+            if re.search(r"\bpain\b", heading, re.IGNORECASE):
+                errors.append(f"{rel}: AGENTS.md prohibits 'pain' in heading '{heading}'")
 
         ids_by_file[path.resolve()] = seen
         hrefs_by_file[path.resolve()] = inspector.hrefs
+        root_hrefs_by_file[path.resolve()] = inspector.root_hrefs
 
         if node_exe:
             for idx, script_body in enumerate(inspector.scripts, start=1):
@@ -227,6 +238,38 @@ def verify_html_and_js(errors: List[str], warnings: List[str]) -> None:
                     errors.append(
                         f"{rel_src}: broken cross-page anchor '{href}' (missing id='{parts.fragment}')"
                     )
+
+    for src_path, pairs in root_hrefs_by_file.items():
+        rel_src = src_path.relative_to(ROOT_DIR).as_posix()
+        for href, root_href in pairs:
+            if href != root_href:
+                errors.append(
+                    f"{rel_src}: data-root-href '{root_href}' does not match href '{href}'"
+                )
+            if root_href.startswith(("/", "http://", "https://")):
+                errors.append(f"{rel_src}: data-root-href must be site-root relative, got '{root_href}'")
+                continue
+            target = (ROOT_DIR / root_href).resolve()
+            if not target.is_relative_to(ROOT_DIR):
+                errors.append(f"{rel_src}: data-root-href escapes the repo '{root_href}'")
+                continue
+            if not target.exists():
+                errors.append(f"{rel_src}: broken data-root-href '{root_href}'")
+
+
+def verify_public_copy_has_no_webhook(errors: List[str]) -> None:
+    """Tracked pages and config must not carry an Apps Script host or a live URL."""
+    checked = HTML_FILES + ["config.js", "llms.txt", "robots.txt", "sitemap.xml"]
+    for rel in checked:
+        path = ROOT_DIR / rel
+        if not path.exists():
+            errors.append(f"Missing file: {rel}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        if "script.google.com" in text:
+            errors.append(f"{rel}: Apps Script host is hardcoded")
+        if re.search(r"leadWebhookUrl:\s*\"https?://", text):
+            errors.append(f"{rel}: leadWebhookUrl is not empty")
 
 
 def verify_docs_guardrails(errors: List[str]) -> None:
@@ -275,6 +318,7 @@ def main() -> int:
     verify_json_files(errors)
     verify_secrets_and_webhooks(errors)
     verify_html_and_js(errors, warnings)
+    verify_public_copy_has_no_webhook(errors)
     verify_docs_guardrails(errors)
     verify_python_scripts(errors)
     placeholders = audit_placeholders()

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARGON — Early access waitlist</title>
-  <meta name="description" content="The beginner-friendly AI and tech training and toolkit is being rebuilt. Joining the waitlist is free." />
+  <title>ARGON — Beginner AI guides and waitlist</title>
+  <meta name="description" content="Free beginner guides for inbox, calendar, and spotting AI tools that do not save time. No coding. The waitlist is free and does not send email by itself." />
+  <link rel="canonical" href="https://karllange.github.io/argon-autonomous-engine/" />
   <meta name="theme-color" content="#F4F1EB" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,13 +31,14 @@
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.5;
+      overflow-wrap: break-word;
     }
 
     a { color: inherit; }
 
     .header-inner,
     .wrap {
-      width: min(40rem, calc(100% - 2.5rem));
+      width: min(42rem, calc(100% - 2.5rem));
       margin: 0 auto;
     }
 
@@ -46,6 +48,7 @@
       z-index: 20;
       background: rgba(244, 241, 235, 0.92);
       backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
     .header-inner {
@@ -53,31 +56,62 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem 1rem;
       flex-wrap: wrap;
+      padding: 0.4rem 0;
     }
 
     .wordmark {
       font-family: var(--serif);
       font-size: 1.15rem;
       text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
     }
 
-    .hero { padding: 4.5rem 0 5rem; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem 0.85rem;
+      flex-wrap: wrap;
+    }
 
-    h1 {
+    .nav a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.1rem;
+    }
+
+    .nav a:hover { text-decoration: underline; }
+
+    .hero { padding: 3.25rem 0 2rem; }
+
+    h1, h2, h3 {
       margin: 0;
       font-family: var(--serif);
       font-weight: 560;
-      font-size: clamp(2.4rem, 7vw, 4.2rem);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 7vw, 3.8rem);
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      line-height: 1.15;
     }
 
     .lede {
-      margin: 1.25rem 0 0;
-      max-width: 36rem;
-      font-size: 1.15rem;
+      margin: 1.1rem 0 0;
+      max-width: 38rem;
+      font-size: 1.12rem;
       color: var(--ink-soft);
     }
 
@@ -86,7 +120,7 @@
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
       padding: 0.85rem 1.25rem;
       border: 0;
       border-radius: 999px;
@@ -94,12 +128,15 @@
       color: var(--paper);
       font: inherit;
       font-size: 0.98rem;
+      text-decoration: none;
       cursor: pointer;
     }
 
     .btn:focus-visible,
     .icon-btn:focus-visible,
-    .field input:focus-visible {
+    .field input:focus-visible,
+    .nav a:focus-visible,
+    .guide-card:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 3px;
     }
@@ -110,6 +147,50 @@
       padding: 0.65rem 1rem;
       font-size: 0.9rem;
     }
+
+    .section { padding: 0 0 3.5rem; }
+
+    .section-intro {
+      margin: 0.75rem 0 1.15rem;
+      max-width: 38rem;
+      color: var(--ink-soft);
+    }
+
+    .guide-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .guide-card {
+      display: block;
+      padding: 1.15rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      text-decoration: none;
+    }
+
+    .guide-card h3 {
+      font-size: 1.28rem;
+      line-height: 1.2;
+    }
+
+    .guide-card p {
+      margin: 0.45rem 0 0;
+      color: var(--mute);
+    }
+
+    .stack-note {
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+    }
+
+    .stack-note p { margin: 0.45rem 0 0; color: var(--ink-soft); }
+
+    .stack-note .btn { margin-top: 0.9rem; }
 
     .modal {
       position: fixed;
@@ -151,10 +232,7 @@
 
     .modal h2 {
       margin: 0 2.5rem 0.4rem 0;
-      font-family: var(--serif);
       font-size: 1.7rem;
-      font-weight: 560;
-      letter-spacing: -0.03em;
     }
 
     .modal p { margin: 0; color: var(--mute); }
@@ -193,6 +271,26 @@
       color: var(--ink);
     }
 
+    .next-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      margin-top: 1.1rem;
+    }
+
+    .next-links p { margin: 0 0 0.2rem; }
+
+    .next-links a {
+      min-height: 44px;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: underline;
+      color: var(--ink);
+      white-space: normal;
+    }
+
     .site-footer {
       padding: 0 0 3rem;
       color: var(--mute);
@@ -201,10 +299,15 @@
 
     .site-footer p { margin: 0.35rem 0; }
 
-    .site-footer a { text-decoration: underline; }
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: underline;
+    }
 
     @media (max-width: 700px) {
-      .hero { padding-top: 2.75rem; }
+      .hero { padding-top: 2.25rem; }
       .btn-small { white-space: normal; text-align: center; }
     }
   </style>
@@ -213,7 +316,12 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="#top">ARGON</a>
-      <button class="btn btn-small" type="button" data-open-waitlist>Join the Early Access Waitlist</button>
+      <nav class="nav" aria-label="Primary">
+        <a data-root-href="guides/first-15-minute-ai-morning-routine.html" href="guides/first-15-minute-ai-morning-routine.html">Morning routine</a>
+        <a data-root-href="guides/spot-fake-ai-tools.html" href="guides/spot-fake-ai-tools.html">Spot fake tools</a>
+        <a data-root-href="funnel/stack.html" href="funnel/stack.html">Tool stack</a>
+        <button class="btn btn-small" type="button" data-open-waitlist>Join the Early Access Waitlist</button>
+      </nav>
     </div>
   </header>
 
@@ -221,8 +329,31 @@
     <section class="hero" id="vault-offer" aria-labelledby="waitlist-heading">
       <div class="wrap">
         <h1 id="waitlist-heading">Training and toolkit, in progress</h1>
-        <p class="lede">The beginner-friendly AI and tech training and toolkit is being rebuilt. Joining the waitlist is free.</p>
+        <p class="lede">The beginner-friendly AI and tech training and toolkit is being rebuilt. You can read the free guides now. Joining the waitlist is free. The form does not send you an email.</p>
         <button class="btn" type="button" data-open-waitlist>Join the Early Access Waitlist</button>
+      </div>
+    </section>
+
+    <section class="section" id="guides" aria-labelledby="guides-heading">
+      <div class="wrap">
+        <h2 id="guides-heading">Start with a free guide</h2>
+        <p class="section-intro">Two short reads. No coding. No new app to install. Use a chat tool you already have.</p>
+        <div class="guide-list">
+          <a class="guide-card" data-root-href="guides/first-15-minute-ai-morning-routine.html" href="guides/first-15-minute-ai-morning-routine.html">
+            <h3>Your First 15-Minute AI Morning Routine</h3>
+            <p>Inbox, calendar, and daily priorities. You paste the facts. The chat does not open your accounts.</p>
+          </a>
+          <a class="guide-card" data-root-href="guides/spot-fake-ai-tools.html" href="guides/spot-fake-ai-tools.html">
+            <h3>How to Spot Fake AI Tools vs. Real Time-Savers</h3>
+            <p>A beginner checklist to use before you create an account or pay.</p>
+          </a>
+        </div>
+
+        <div class="stack-note">
+          <h2>Then the tool list</h2>
+          <p>The Embedded Affiliate Stack is a plain list of tools named in the training drafts. Partner links are labeled. Slots that are not set up stay on the official site. This page does not charge you.</p>
+          <a class="btn" data-root-href="funnel/stack.html" href="funnel/stack.html">Open the tool stack</a>
+        </div>
       </div>
     </section>
   </main>
@@ -245,7 +376,7 @@
     <div class="modal-panel">
       <button class="icon-btn" type="button" id="waitlist-close" aria-label="Close">×</button>
       <h2 id="waitlist-modal-title">Join the waitlist</h2>
-      <p id="waitlist-modal-desc">Email only. We will write when the new training and toolkit launches.</p>
+      <p id="waitlist-modal-desc">Email only. Submitting this form does not send you a message.</p>
 
       <form id="waitlist-form">
         <div class="field">
@@ -257,17 +388,35 @@
       </form>
 
       <p id="waitlist-confirm" class="confirm" role="status" hidden></p>
+
+      <div class="next-links">
+        <p>Read a free guide first if you want:</p>
+        <a data-root-href="guides/first-15-minute-ai-morning-routine.html" href="guides/first-15-minute-ai-morning-routine.html">Your First 15-Minute AI Morning Routine</a>
+        <a data-root-href="guides/spot-fake-ai-tools.html" href="guides/spot-fake-ai-tools.html">How to Spot Fake AI Tools vs. Real Time-Savers</a>
+        <a data-root-href="funnel/stack.html" href="funnel/stack.html">Tool stack</a>
+      </div>
     </div>
   </div>
 
   <script>
     (function () {
-      var inFunnel = /\/funnel\//.test(location.pathname);
-      document.write('<script src="' + (inFunnel ? "../config.js" : "config.js") + '"><\/script>');
+      var path = location.pathname;
+      var src = "config.js";
+      if (/\/funnel\//.test(path) || /\/guides\//.test(path)) src = "../config.js";
+      document.write('<script src="' + src + '"><\/script>');
     })();
   </script>
   <script>
     (function () {
+      function rootPrefix() {
+        return /\/funnel\//.test(location.pathname) ? "../" : "";
+      }
+
+      document.querySelectorAll("[data-root-href]").forEach(function (el) {
+        var rel = el.getAttribute("data-root-href");
+        if (rel) el.setAttribute("href", rootPrefix() + rel);
+      });
+
       var modal = document.getElementById("waitlist-modal");
       var form = document.getElementById("waitlist-form");
       var emailInput = document.getElementById("waitlist-email");
@@ -350,7 +499,7 @@
         }).then(function () {
           form.hidden = true;
           confirm.hidden = false;
-          confirm.textContent = "You're on the list! We'll notify you when the new training & toolkit launches";
+          confirm.textContent = "You're on the list. This form does not send you an email.";
         }).catch(function () {
           notice.textContent = retryMessage;
           emailInput.focus();
