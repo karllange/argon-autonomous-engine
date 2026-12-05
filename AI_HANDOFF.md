@@ -12,7 +12,7 @@ Every agent updates this section at the end of each session.
 
 #### 2026-12-05
 
-- Grok Bot rebranded the public landing page from ARGON to Kitchen Table Tech, a product of Realistic Solutions, Inc., on branch `grok/kitchen-table-tech`. Edited `index.html` and `funnel/index.html` only for the page (same file in both places), plus this handoff and `engine_state.json` status flags. Title, meta description, and Open Graph tags use the new name. A sticky top-bar link reads "← Back to Realistic Solutions, Inc." and points at `https://realistic-solutions-hq.pages.dev`. No `/hq` path.
+- Grok Bot rebranded the public landing page from ARGON to Kitchen Table Tech, a product of Realistic Solutions, Inc., on branch `grok/kitchen-table-tech` (PR https://github.com/karllange/argon-autonomous-engine/pull/18). Edited `index.html` and `funnel/index.html` only for the page (same file in both places), plus this handoff and `engine_state.json` status flags. Title, meta description, and Open Graph tags use the new name. A sticky top-bar link reads "← Back to Realistic Solutions, Inc." and points at `https://realistic-solutions-hq.pages.dev`. No `/hq` path.
 - Stripe sandbox Payment Links, the $97 / $297 prices, the empty live-link slots, and the empty git `leadWebhookUrl` were not edited. The waitlist submit script is byte-identical to `master`. No webhook URL was written here.
 - GitHub Pages is `build_type: workflow` with source branch `master`. `.github/workflows/deploy-funnel.yml` publishes `funnel/index.html` as both `/` and `/funnel/index.html` on push to `master`. The `gh-pages` branch is not the branch the live site is built from. This PR targets `master`. It is not merged. Auto-merge is not enabled. Karl verifies the trademark line and the company link before merging.
 - Local render: no page errors, no horizontal overflow at 1440, 390, or 320. Body text is 18px or larger. Controls are at least 44px tall. An empty webhook still keeps the email and shows the existing retry sentence.
@@ -99,6 +99,7 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 
 ### 2026-12-05 — Grok Bot
 
+- Branch / PR: `grok/kitchen-table-tech` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/18. Not merged.
 - Pages checked: local `index.html` and `funnel/index.html` at `http://127.0.0.1:8765/` (the file the Pages workflow publishes). Viewports 1440×900, 390×844, and 320×700. Headless Chrome. Placeholder email `audit@example.com`. No card entered. No request was sent to the lead endpoint, because git `leadWebhookUrl` is empty and the empty-webhook branch returns before `fetch`.
 - Priority findings:
   1. Visible ARGON wordmark and the old waitlist headline are replaced with the Kitchen Table Tech copy. `document.body` text does not contain the word Argon. `window.ARGON_CONFIG` remains, because `config.js` was not renamed.
