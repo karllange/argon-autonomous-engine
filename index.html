@@ -3,25 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARGON — Early access waitlist</title>
-  <meta name="description" content="The beginner-friendly AI and tech training and toolkit is being rebuilt. Joining the waitlist is free." />
-  <meta name="theme-color" content="#F4F1EB" />
+  <title>Kitchen Table Tech — You're not too late for AI.</title>
+  <meta name="description" content="A patient guide to computers and everyday AI with Gemini, from Realistic Solutions, Inc. A patient, plain-English course that starts with turning on your computer and ends with you using AI to save time every day." />
+  <meta name="theme-color" content="#1C140C" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231C140C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Verdana' fill='%23FFF8F0'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://karllange.github.io/argon-autonomous-engine/" />
+  <meta property="og:title" content="Kitchen Table Tech — You're not too late for AI." />
+  <meta property="og:description" content="A patient guide to computers and everyday AI with Gemini, from Realistic Solutions, Inc. A patient, plain-English course that starts with turning on your computer and ends with you using AI to save time every day." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://karllange.github.io/argon-autonomous-engine/" />
+  <meta property="og:site_name" content="Kitchen Table Tech" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kitchen Table Tech — You're not too late for AI." />
+  <meta name="twitter:description" content="A patient guide to computers and everyday AI with Gemini, from Realistic Solutions, Inc. A patient, plain-English course that starts with turning on your computer and ends with you using AI to save time every day." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #F4F1EB;
-      --card: #FBFAF7;
-      --ink: #1A1916;
-      --ink-soft: #2E2C28;
-      --mute: #5E594F;
-      --line: #DDD6C8;
-      --serif: "Fraunces", Palatino, serif;
-      --sans: "Outfit", "Segoe UI", sans-serif;
+      --paper: #FFF8F0;
+      --card: #FFFCF7;
+      --ink: #1C140C;
+      --bar: #1C140C;
+      --bar-ink: #FFF8F0;
+      --line: #1C140C;
+      --focus: #1C140C;
+      --focus-on-dark: #FFE08A;
+      --sans: "Atkinson Hyperlegible", Verdana, "Liberation Sans", "DejaVu Sans", sans-serif;
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
 
     body {
       margin: 0;
@@ -29,56 +42,171 @@
       background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.5;
+      font-size: 18px;
+      line-height: 1.6;
     }
 
     a { color: inherit; }
 
-    .header-inner,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    .skip:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -4rem;
+      z-index: 80;
+      padding: 0.6rem 1rem;
+      background: var(--bar-ink);
+      color: var(--ink);
+      font-size: 18px;
+      text-decoration: underline;
+    }
+
+    .skip:focus {
+      top: 0.5rem;
+    }
+
     .wrap {
-      width: min(40rem, calc(100% - 2.5rem));
+      width: min(40rem, calc(100% - 2rem));
       margin: 0 auto;
     }
 
-    .site-header {
+    .back-bar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(244, 241, 235, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 30;
+      background: var(--bar);
+      color: var(--bar-ink);
+    }
+
+    .back-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.65rem 1.25rem;
+      color: var(--bar-ink);
+      font-size: 18px;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+    }
+
+    .back-bar a:focus-visible {
+      outline-color: var(--focus-on-dark);
+    }
+
+    .site-header {
+      background: var(--paper);
+      border-bottom: 3px solid var(--line);
     }
 
     .header-inner {
-      min-height: 4.25rem;
+      min-height: 4.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem 1.25rem;
       flex-wrap: wrap;
+      padding: 0.75rem 0;
     }
 
     .wordmark {
-      font-family: var(--serif);
-      font-size: 1.15rem;
-      text-decoration: none;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
     }
 
-    .hero { padding: 4.5rem 0 5rem; }
+    .hero { padding: 1.75rem 0 2.25rem; }
+
+    .product-name {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0.75rem 0 0;
+      font-size: 20px;
+      line-height: 1.5;
+    }
 
     h1 {
+      margin: 1rem 0 0;
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: clamp(36px, 6vw, 52px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h2 {
       margin: 0;
-      font-family: var(--serif);
-      font-weight: 560;
-      font-size: clamp(2.4rem, 7vw, 4.2rem);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 700;
     }
 
     .lede {
+      margin: 1rem 0 0;
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .points,
+    .phase ul {
       margin: 1.25rem 0 0;
-      max-width: 36rem;
-      font-size: 1.15rem;
-      color: var(--ink-soft);
+      padding: 0 0 0 1.35rem;
+      font-size: 18px;
+    }
+
+    .points li,
+    .phase li {
+      margin: 0.7rem 0;
+      padding-left: 0.35rem;
+    }
+
+    .points li::marker,
+    .phase li::marker {
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: 18px;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
     }
 
     .btn {
@@ -86,30 +214,37 @@
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      margin-top: 1.75rem;
-      padding: 0.85rem 1.25rem;
-      border: 0;
-      border-radius: 999px;
+      margin: 0;
+      padding: 0.75rem 1.25rem;
+      border: 3px solid var(--ink);
+      border-radius: 0.5rem;
       background: var(--ink);
       color: var(--paper);
       font: inherit;
-      font-size: 0.98rem;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
-    .btn:focus-visible,
-    .icon-btn:focus-visible,
-    .field input:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 3px;
+    .btn:hover { background: #2A1E14; }
+
+    .btn-small { min-height: 48px; }
+
+    .syllabus {
+      padding: 0.5rem 0 3rem;
     }
 
-    .btn-small {
-      margin-top: 0;
-      min-height: 44px;
-      padding: 0.65rem 1rem;
-      font-size: 0.9rem;
+    .phase {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 3px solid var(--line);
     }
+
+    .phase ul { margin-top: 0; }
 
     .modal {
       position: fixed;
@@ -120,7 +255,7 @@
       justify-content: center;
       padding: 1.25rem;
       overflow-y: auto;
-      background: rgba(26, 25, 22, 0.46);
+      background: rgba(28, 20, 12, 0.72);
     }
 
     .modal.is-open { display: flex; }
@@ -131,88 +266,125 @@
       margin: auto;
       padding: 1.75rem 1.5rem 1.5rem;
       background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 1.25rem;
+      border: 3px solid var(--line);
+      border-radius: 0.75rem;
+      color: var(--ink);
     }
 
     .icon-btn {
       position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      width: 44px;
-      height: 44px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--mute);
-      font-size: 1.25rem;
+      top: 0.65rem;
+      right: 0.65rem;
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--ink);
+      border-radius: 0.5rem;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 28px;
+      line-height: 1;
       cursor: pointer;
     }
 
     .modal h2 {
-      margin: 0 2.5rem 0.4rem 0;
-      font-family: var(--serif);
-      font-size: 1.7rem;
-      font-weight: 560;
-      letter-spacing: -0.03em;
+      margin: 0 3.25rem 0.6rem 0;
+      font-size: 28px;
     }
 
-    .modal p { margin: 0; color: var(--mute); }
+    .modal p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 18px;
+    }
 
     .field { margin-top: 1.1rem; }
 
     .field label {
       display: block;
-      margin-bottom: 0.4rem;
-      font-size: 0.85rem;
-      color: var(--mute);
+      margin-bottom: 0.45rem;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .field input {
       width: 100%;
       min-height: 48px;
       padding: 0.75rem 0.9rem;
-      border: 1px solid var(--line);
-      border-radius: 0.75rem;
+      border: 3px solid var(--ink);
+      border-radius: 0.5rem;
       background: #fff;
       font: inherit;
+      font-size: 18px;
       color: var(--ink);
     }
 
-    .modal .btn { width: 100%; }
+    .field input::placeholder { color: #3A2C20; opacity: 1; }
 
-    .notice {
-      margin-top: 0.85rem;
-      color: var(--ink-soft);
-      font-size: 0.95rem;
-    }
+    .modal .btn { width: 100%; margin-top: 1rem; }
 
+    .notice,
     .confirm {
-      margin-top: 1.1rem;
-      font-size: 1.05rem;
+      margin-top: 0.9rem;
       color: var(--ink);
+      font-size: 18px;
     }
 
     .site-footer {
       padding: 0 0 3rem;
-      color: var(--mute);
-      font-size: 0.95rem;
+      color: var(--ink);
+      font-size: 18px;
+      border-top: 3px solid var(--line);
     }
 
-    .site-footer p { margin: 0.35rem 0; }
+    .site-footer .wrap { padding-top: 1.5rem; }
 
-    .site-footer a { text-decoration: underline; }
+    .site-footer p { margin: 0.75rem 0; }
+
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0.15rem;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
+
+    #top,
+    #syllabus,
+    #vault-offer,
+    .phase {
+      scroll-margin-top: 4.5rem;
+    }
 
     @media (max-width: 700px) {
-      .hero { padding-top: 2.75rem; }
-      .btn-small { white-space: normal; text-align: center; }
+      .hero { padding-top: 1.35rem; }
+      h1 { font-size: 36px; }
+      .header-inner { align-items: stretch; }
+      .btn-small { width: 100%; }
+    }
+
+    @media (forced-colors: active) {
+      .btn,
+      .icon-btn,
+      .field input,
+      .back-bar {
+        border: 2px solid ButtonText;
+      }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <div class="back-bar">
+    <a href="https://realistic-solutions-hq.pages.dev">← Back to Realistic Solutions, Inc.</a>
+  </div>
+
   <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#top">ARGON</a>
+    <div class="header-inner wrap">
+      <a class="wordmark" href="#top">Kitchen Table Tech</a>
       <button class="btn btn-small" type="button" data-open-waitlist>Join the Early Access Waitlist</button>
     </div>
   </header>
@@ -220,15 +392,72 @@
   <main id="top">
     <section class="hero" id="vault-offer" aria-labelledby="waitlist-heading">
       <div class="wrap">
-        <h1 id="waitlist-heading">Training and toolkit, in progress</h1>
-        <p class="lede">The beginner-friendly AI and tech training and toolkit is being rebuilt. Joining the waitlist is free.</p>
-        <button class="btn" type="button" data-open-waitlist>Join the Early Access Waitlist</button>
+        <p class="product-name">Kitchen Table Tech</p>
+        <p class="subtitle">A patient guide to computers and everyday AI with Gemini, from Realistic Solutions, Inc.</p>
+        <h1 id="waitlist-heading">You're not too late for AI.</h1>
+        <p class="lede">A patient, plain-English course that starts with turning on your computer and ends with you using AI to save time every day. No jargon, and nobody rushes you.</p>
+        <ul class="points">
+          <li>Start from the very beginning: files, folders, and the browser, explained like a friend would.</li>
+          <li>Learn what AI really is, and what it isn't, in a few minutes.</li>
+          <li>Write your first prompts with step-by-step examples you can copy.</li>
+          <li>Use AI for real work: emails, summaries, lists, and simple spreadsheets.</li>
+          <li>Build small tools that do your repeat tasks, without writing code.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn" type="button" data-open-waitlist>Join the Early Access Waitlist</button>
+          <a class="text-link" href="#syllabus">See the syllabus</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="syllabus" id="syllabus" aria-labelledby="syllabus-heading">
+      <div class="wrap">
+        <h2 id="syllabus-heading">Syllabus</h2>
+
+        <section class="phase" aria-labelledby="phase-1">
+          <h3 id="phase-1">Phase 1: Computer and file basics, then your first AI prompts</h3>
+          <ul>
+            <li>Turning the computer on and off, the mouse, the keyboard, and what's on the screen</li>
+            <li>Files and folders: what they are, where they live, and how to make, name, move, and find them</li>
+            <li>Downloads, the desktop, and the trash, and how to get something back</li>
+            <li>The browser, signing in, and passwords without stress</li>
+            <li>What AI actually is: a helper that writes and answers, not a robot and not magic</li>
+            <li>Your first prompts: ask, read the answer, ask again, and check it before you trust it</li>
+          </ul>
+        </section>
+
+        <section class="phase" aria-labelledby="phase-2">
+          <h3 id="phase-2">Phase 2: Daily personal and office help</h3>
+          <ul>
+            <li>Writing and polishing emails, letters, and notes</li>
+            <li>Summarizing long documents, articles, and email threads</li>
+            <li>Planning your week, lists, and reminders</li>
+            <li>Simple spreadsheets: sorting, totals, and asking AI to explain a formula</li>
+            <li>Turning meeting notes into a short to-do list</li>
+            <li>Saving prompts that work so you can reuse them</li>
+            <li>Privacy basics: what never goes into an AI tool</li>
+          </ul>
+        </section>
+
+        <section class="phase" aria-labelledby="phase-3">
+          <h3 id="phase-3">Phase 3: Simple tools without code</h3>
+          <ul>
+            <li>Turning a task you repeat into a step-by-step prompt recipe</li>
+            <li>Building a reusable template, such as a quote, a follow-up email, or an intake checklist</li>
+            <li>Simple forms that drop answers into a spreadsheet</li>
+            <li>Connecting two tools so one step happens on its own</li>
+            <li>Testing, fixing, and knowing when to stop</li>
+            <li>Your capstone: one small tool that saves you time every week</li>
+          </ul>
+        </section>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
+      <p>Kitchen Table Tech is a product of Realistic Solutions, Inc.</p>
+      <p>Gemini is a trademark of Google LLC. Kitchen Table Tech is not affiliated with or endorsed by Google.</p>
       <p>Questions? Contact <a id="support-email" href="mailto:karl@redoxhealthrevolution.com">karl@redoxhealthrevolution.com</a></p>
       <p>Digital product and waitlist terms apply.</p>
     </div>

@@ -10,6 +10,13 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-05
+
+- Grok Bot rebranded the public landing page from ARGON to Kitchen Table Tech, a product of Realistic Solutions, Inc., on branch `grok/kitchen-table-tech`. Edited `index.html` and `funnel/index.html` only for the page (same file in both places), plus this handoff and `engine_state.json` status flags. Title, meta description, and Open Graph tags use the new name. A sticky top-bar link reads "← Back to Realistic Solutions, Inc." and points at `https://realistic-solutions-hq.pages.dev`. No `/hq` path.
+- Stripe sandbox Payment Links, the $97 / $297 prices, the empty live-link slots, and the empty git `leadWebhookUrl` were not edited. The waitlist submit script is byte-identical to `master`. No webhook URL was written here.
+- GitHub Pages is `build_type: workflow` with source branch `master`. `.github/workflows/deploy-funnel.yml` publishes `funnel/index.html` as both `/` and `/funnel/index.html` on push to `master`. The `gh-pages` branch is not the branch the live site is built from. This PR targets `master`. It is not merged. Auto-merge is not enabled. Karl verifies the trademark line and the company link before merging.
+- Local render: no page errors, no horizontal overflow at 1440, 390, or 320. Body text is 18px or larger. Controls are at least 44px tall. An empty webhook still keeps the email and shows the existing retry sentence.
+
 #### 2026-11-29
 
 - Pages deploy now injects the GitHub Actions secret `LEAD_WEBHOOK_URL` into the deployed `config.js` only. The git copy stays `leadWebhookUrl: ""` and `mode` stays `"sandbox"`. No webhook URL is written in this file. The workflow publishes a Pages artifact and does not commit the injected file. Karl still has to create the `LEAD_WEBHOOK_URL` secret and set Pages to build with GitHub Actions. The Pages site API returned 404 before this change, so the source may still need that switch.
@@ -23,6 +30,8 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
+- Karl verifies the Kitchen Table Tech trademark sentence and the Realistic Solutions link on `grok/kitchen-table-tech`, then decides whether to merge. The PR changes served HTML, so it waits. Do not merge it from the agent side.
+- Open PR #17 (`grok/argon-funnel-overhaul` → `master`) also edits the homepage and is unmerged. Open PR #5 targets `gh-pages` and is unmerged. This rebrand does not include either branch.
 - Create the GitHub Actions secret `LEAD_WEBHOOK_URL` and merge the gated Pages workflow. The value stays out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Disable the previous Apps Script deployment if it still accepts posts. The deployed `config.js` is public to anyone who loads the site.
 - Karl's decisions before live Stripe: refund policy text, live Payment Links, and pricing for the new training.
 - `kit-draft/` is a draft and is not linked from the site or published to Pages. It is not ready as a paid deliverable.
@@ -30,8 +39,8 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL`, set GitHub Pages to deploy from GitHub Actions, and merge `feat/inject-webhook-secret`. Do not paste the URL into the repo.
-- [Phone-Friendly] Karl decides the refund policy wording and price point, so the agent can draft copy that uses only those facts.
+- [Phone-Friendly] Karl reads the Kitchen Table Tech landing page on `grok/kitchen-table-tech` and confirms the trademark line and the link to Realistic Solutions, Inc. before merging. The PR stays open until then.
+- [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL` if it is not already set. Pages already deploys from the GitHub Actions workflow on `master`. Do not paste the URL into the repo.
 
 ### Gemini Review Log
 
@@ -87,6 +96,18 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Untested:
 - Screenshots:
 ```
+
+### 2026-12-05 — Grok Bot
+
+- Pages checked: local `index.html` and `funnel/index.html` at `http://127.0.0.1:8765/` (the file the Pages workflow publishes). Viewports 1440×900, 390×844, and 320×700. Headless Chrome. Placeholder email `audit@example.com`. No card entered. No request was sent to the lead endpoint, because git `leadWebhookUrl` is empty and the empty-webhook branch returns before `fetch`.
+- Priority findings:
+  1. Visible ARGON wordmark and the old waitlist headline are replaced with the Kitchen Table Tech copy. `document.body` text does not contain the word Argon. `window.ARGON_CONFIG` remains, because `config.js` was not renamed.
+  2. Stripe sandbox links and prices in `config.js` match `master` byte for byte. The landing page still does not render a checkout button. That matches `master`: the $97 Blueprint, $297 Build Kit, and $394 bundle exist in `config.js` and are not drawn on the page.
+  3. Waitlist form: empty email does not submit. With an email and an empty webhook, the notice is "We couldn't add you just now. Your email is still here. Please try again." and the email stays in the field. Escape closes the dialog.
+  4. No console errors and no failed requests after an inline favicon was added. No horizontal overflow. Body text is at least 18px. Links and buttons that are on screen are at least 44px tall. The back link stays on screen after scrolling to the footer (`position: sticky`).
+- Untested: a live card payment, and delivery to the Apps Script endpoint. The URL is not written here. GitHub Pages was not redeployed. Pages settings, DNS, and auto-merge were not changed.
+- Screenshots (not committed): desktop and mobile views are attached to the pull request.
+- Gemini review: `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review. No refund, guarantee, statistic, or testimonial was added.
 
 ### 2026-11-01 — Gemini API Compliance Approved (gemini-3.5-flash)
 

@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "PAGES_INJECTS_LEAD_WEBHOOK_FROM_SECRET",
-    "action_required": "SET_ACTIONS_SECRET_LEAD_WEBHOOK_URL_AND_MERGE_WORKFLOW",
-    "last_agent_run": "CURSOR: deploy-funnel.yml injects secrets.LEAD_WEBHOOK_URL into the Pages artifact only. Git leadWebhookUrl stays empty. mode stays sandbox."
+    "current_status": "LANDING_REBRANDED_KITCHEN_TABLE_TECH",
+    "action_required": "KARL_VERIFY_TRADEMARK_AND_DOMAIN_BEFORE_MERGE",
+    "last_agent_run": "GROK: Rebranded the public landing page to Kitchen Table Tech on grok/kitchen-table-tech. Stripe links, prices, and the lead form script were left byte-identical. PR waits for Karl. Not merged."
   }
 }
