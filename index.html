@@ -474,7 +474,7 @@
     <div class="modal-panel">
       <button class="icon-btn" type="button" id="waitlist-close" aria-label="Close">×</button>
       <h2 id="waitlist-modal-title">Join the waitlist</h2>
-      <p id="waitlist-modal-desc">Email only. We will write when the new training and toolkit launches.</p>
+      <p id="waitlist-modal-desc">Email only. Submitting this form does not send you a message.</p>
 
       <form id="waitlist-form">
         <div class="field">
@@ -579,7 +579,7 @@
         }).then(function () {
           form.hidden = true;
           confirm.hidden = false;
-          confirm.textContent = "You're on the list! We'll notify you when the new training & toolkit launches";
+          confirm.textContent = "You're on the list. This form does not send you an email.";
         }).catch(function () {
           notice.textContent = retryMessage;
           emailInput.focus();

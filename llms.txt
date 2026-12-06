@@ -1,0 +1,22 @@
+# Kitchen Table Tech
+
+> Free beginner guides for everyday computer and AI tasks, from Realistic Solutions, Inc. No coding. The course is on a free waitlist. The form saves an email address and does not send a message by itself.
+
+People new to AI can start with a 15-minute morning routine for inbox, calendar, and daily priorities, or a checklist for telling a useful tool from a page that does not show a real task. These pages do not show a price or a checkout button.
+
+## Free guides
+
+- [Your First 15-Minute AI Morning Routine](https://karllange.github.io/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html): Inbox, calendar, and today's priorities without coding. You paste the facts. The chat does not open your accounts.
+- [How to Spot Fake AI Tools vs. Real Time-Savers](https://karllange.github.io/argon-autonomous-engine/guides/spot-fake-ai-tools.html): A beginner's checklist before you create an account or pay.
+
+## Also on this site
+
+- [Homepage and free waitlist](https://karllange.github.io/argon-autonomous-engine/): Kitchen Table Tech, a product of Realistic Solutions, Inc.
+- [Waitlist at the /funnel/ address](https://karllange.github.io/argon-autonomous-engine/funnel/index.html): The same page as the homepage.
+
+## Beginner questions these pages answer
+
+- How do I use a chat tool for email and my calendar without coding?
+- What is a simple AI morning routine for a beginner?
+- How can I tell a fake AI tool from one that saves a real step?
+- What should I refuse to paste into a chat box?

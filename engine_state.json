@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "LANDING_REBRANDED_KITCHEN_TABLE_TECH",
-    "action_required": "KARL_VERIFY_TRADEMARK_AND_DOMAIN_BEFORE_MERGE",
-    "last_agent_run": "GROK: Rebranded the public landing page to Kitchen Table Tech on grok/kitchen-table-tech. Stripe links, prices, and the lead form script were left byte-identical. PR waits for Karl. Not merged."
+    "current_status": "KTT_GUIDES_AND_PAGES_FILES_READY",
+    "action_required": "KARL_REVIEW_GATED_PAGES_WORKFLOW_AND_GUIDES",
+    "last_agent_run": "GROK: Rebuilt the beginner guides, SEO files, gitignore, and Pages publish list from the earlier funnel overhaul onto master after the Kitchen Table Tech rebrand. Waitlist copy no longer promises an email. Prices in config.js were not edited. Not merged."
   }
 }

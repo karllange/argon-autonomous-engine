@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Spot Fake AI Tools vs. Real Time-Savers — Kitchen Table Tech</title>
+  <meta name="description" content="A beginner checklist for telling a useful AI tool from a page that does not show a real task. No income claims. No coding." />
+  <link rel="canonical" href="https://karllange.github.io/argon-autonomous-engine/guides/spot-fake-ai-tools.html" />
+  <meta property="og:title" content="How to Spot Fake AI Tools vs. Real Time-Savers — Kitchen Table Tech" />
+  <meta property="og:description" content="A beginner checklist for telling a useful AI tool from a page that does not show a real task. No income claims. No coding." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://karllange.github.io/argon-autonomous-engine/guides/spot-fake-ai-tools.html" />
+  <meta property="og:site_name" content="Kitchen Table Tech" />
+  <meta name="theme-color" content="#1C140C" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231C140C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Verdana' fill='%23FFF8F0'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FFF8F0;
+      --card: #FFFCF7;
+      --ink: #1C140C;
+      --bar: #1C140C;
+      --bar-ink: #FFF8F0;
+      --line: #1C140C;
+      --focus: #1C140C;
+      --focus-on-dark: #FFE08A;
+      --sans: "Atkinson Hyperlegible", Verdana, "Liberation Sans", "DejaVu Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    .skip:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -4rem;
+      z-index: 80;
+      padding: 0.6rem 1rem;
+      background: var(--bar-ink);
+      color: var(--ink);
+      font-size: 18px;
+      text-decoration: underline;
+    }
+
+    .skip:focus { top: 0.5rem; }
+
+    .header-inner,
+    .wrap {
+      width: min(40rem, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .back-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bar);
+      color: var(--bar-ink);
+    }
+
+    .back-bar a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.65rem 1.25rem;
+      color: var(--bar-ink);
+      font-size: 18px;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+    }
+
+    .back-bar a:focus-visible {
+      outline: 3px solid var(--focus-on-dark);
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      background: var(--paper);
+      border-bottom: 3px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+      padding: 0.75rem 0;
+    }
+
+    .wordmark {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      font-size: 18px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav a[aria-current="page"] { font-weight: 700; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero { padding: 1.75rem 0 0.5rem; }
+
+    .kicker {
+      margin: 0 0 0.7rem;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-family: var(--sans);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 44px);
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .lede { margin: 1rem 0 0; font-size: 20px; line-height: 1.55; }
+    p { margin: 0.75rem 0 0; }
+
+    .checks {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+
+    .checks li {
+      position: relative;
+      margin: 0 0 0.75rem;
+      padding: 0.95rem 1rem 0.95rem 2.7rem;
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 0.5rem;
+    }
+
+    .checks li::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      top: 1.2rem;
+      width: 0.9rem;
+      height: 0.9rem;
+      border: 2px solid var(--ink);
+      border-radius: 0.15rem;
+    }
+
+    .next-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.15rem;
+      margin: 0.6rem 0 2.5rem;
+    }
+
+    .next-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .site-footer {
+      padding: 0 0 3rem;
+      font-size: 18px;
+    }
+
+    .site-footer p { margin: 0.35rem 0; }
+    .site-footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <div class="back-bar">
+    <a href="https://realistic-solutions-hq.pages.dev">← Back to Realistic Solutions, Inc.</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html">Kitchen Table Tech</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./first-15-minute-ai-morning-routine.html">Morning routine</a>
+        <a href="./spot-fake-ai-tools.html" aria-current="page">Spot fake tools</a>
+        <a class="btn" href="../index.html#vault-offer">Join the Early Access Waitlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <article>
+      <header class="hero">
+        <p class="kicker">Free guide · Beginner checklist</p>
+        <h1>How to Spot Fake AI Tools vs. Real Time-Savers (A Beginner's Checklist)</h1>
+        <p class="lede">A real time-saver removes one step you can name. A fake one sells a feeling and hides the job. Use this list before you create an account or pay. This page does not rank products, and it does not promise that any tool will make you money.</p>
+      </header>
+
+      <h2>Use this before you sign up</h2>
+      <p>Read the page once. Then answer the boxes in order. If you hit a "stop," leave the site. You can always come back.</p>
+      <ol class="checks">
+        <li>Can you say the job in one plain sentence? "Sort these subject lines into three piles" is a job. "Change your whole life with AI" is not a job. If you cannot name the job, stop.</li>
+        <li>Does it work on something you already do this week, such as email, a calendar, notes, or a grocery list? A tool that needs a new life before it is useful is not a time-saver yet.</li>
+        <li>Can you see a sample of the work before you pay? A short before-and-after of a real task is a sample. A picture of cash, a car, or a laptop on a beach is not a sample of the work.</li>
+        <li>Is the price written on the page before the button that would charge you? If you cannot find the price, stop.</li>
+        <li>Does a "free" try ask for a card before you have seen it work once? You can close the tab. A free trial that needs a card is a paid signup.</li>
+        <li>Does it ask for your password, a bank number, or health details? Do not type those into a chat box or a new website. A sorter for subject lines does not need them.</li>
+        <li>Can you check the answer? A summary you can compare with the original is checkable. A sentence that says you will earn money is not checkable.</li>
+        <li>Does the page name a company and a way to reach a person? A logo with no contact path is a weak sign. Look for an email or a mailing address before you pay.</li>
+        <li>Is a countdown timer pushing you to stay on a free tool? A clock on a free page is a sales push. It is not a feature of the tool.</li>
+        <li>After one honest try, can you name the step it removed? "I did not have to rewrite the list from scratch" counts. "I felt motivated" does not. If you cannot name the step, it did not save time.</li>
+      </ol>
+
+      <h2>A real time-saver on this site</h2>
+      <p>The morning routine uses a chat tool you already have. The job is specific: sort subject lines you paste, look at times you type, and order three tasks. You can check every line because you supplied the facts. It does not ask you to buy a new app.</p>
+      <p>These guide pages do not show a price or a checkout button. The waitlist is optional. The form does not send you an email.</p>
+
+      <h2>Where to go next</h2>
+      <div class="next-links">
+        <a href="./first-15-minute-ai-morning-routine.html">Your First 15-Minute AI Morning Routine</a>
+        <a href="../index.html#vault-offer">Join the Early Access Waitlist</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Kitchen Table Tech is a product of Realistic Solutions, Inc.</p>
+      <p>Questions? Contact <a id="support-email" href="mailto:karl@redoxhealthrevolution.com">karl@redoxhealthrevolution.com</a></p>
+      <p>Digital product and waitlist terms apply. <a href="../index.html">Back to the homepage</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var path = location.pathname;
+      var src = "config.js";
+      if (/\/funnel\//.test(path) || /\/guides\//.test(path)) src = "../config.js";
+      document.write('<script src="' + src + '"><\/script>');
+    })();
+  </script>
+  <script>
+    (function () {
+      var support = document.getElementById("support-email");
+      try {
+        var supportEmail = (window.ARGON_CONFIG && window.ARGON_CONFIG.SUPPORT_EMAIL) || "";
+        if (support && supportEmail) {
+          support.textContent = supportEmail;
+          support.href = "mailto:" + supportEmail;
+        }
+      } catch (err) {}
+    })();
+  </script>
+</body>
+</html>
