@@ -67,6 +67,6 @@
   "self_healing_flags": {
     "current_status": "HOMEPAGE_FREE_GUIDES_LINKED",
     "action_required": "KARL_REVIEW_FREE_GUIDES_SECTION_BEFORE_MERGE",
-    "last_agent_run": "GROK: Added a Free Guides section on the Kitchen Table Tech homepage. Link text is each guide heading. Paths stay /guides/ from / and /funnel/. config.js was not edited. PR waits for Karl. Not merged."
+    "last_agent_run": "GROK: Added a Free Guides section on the Kitchen Table Tech homepage in pull request 20. Link text is each guide heading. Paths stay /guides/ from / and /funnel/. config.js was not edited. PR waits for Karl. Not merged."
   }
 }
