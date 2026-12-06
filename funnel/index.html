@@ -235,7 +235,7 @@
     .btn-small { min-height: 48px; }
 
     .syllabus {
-      padding: 0.5rem 0 3rem;
+      padding: 0.5rem 0 0.5rem;
     }
 
     .phase {
@@ -245,6 +245,30 @@
     }
 
     .phase ul { margin-top: 0; }
+
+    .free-guides {
+      padding: 1.25rem 0 3rem;
+    }
+
+    .guide-list {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+    }
+
+    .guide-list li { margin: 0; }
+
+    .guide-list a {
+      display: block;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0;
+      font-size: 18px;
+      line-height: 1.45;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.18em;
+    }
 
     .modal {
       position: fixed;
@@ -354,6 +378,7 @@
     #top,
     #syllabus,
     #vault-offer,
+    #free-guides,
     .phase {
       scroll-margin-top: 4.5rem;
     }
@@ -450,6 +475,16 @@
             <li>Your capstone: one small tool that saves you time every week</li>
           </ul>
         </section>
+      </div>
+    </section>
+
+    <section class="free-guides" id="free-guides" aria-labelledby="guides-heading">
+      <div class="wrap">
+        <h2 id="guides-heading">Free Guides</h2>
+        <ul class="guide-list">
+          <li><a data-guide="guides/first-15-minute-ai-morning-routine.html" href="/guides/first-15-minute-ai-morning-routine.html">Your First 15-Minute AI Morning Routine (Inbox, Calendar &amp; Daily Priorities Without Coding)</a></li>
+          <li><a data-guide="guides/spot-fake-ai-tools.html" href="/guides/spot-fake-ai-tools.html">How to Spot Fake AI Tools vs. Real Time-Savers (A Beginner's Checklist)</a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -585,6 +620,19 @@
           emailInput.focus();
         });
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var path = location.pathname.replace(/\/index\.html$/i, "/");
+      var root = path;
+      if (/\/funnel\/?$/.test(root)) root = root.replace(/\/funnel\/?$/, "/");
+      if (root.slice(-1) !== "/") root += "/";
+      var links = document.querySelectorAll("[data-guide]");
+      for (var i = 0; i < links.length; i++) {
+        var guide = links[i].getAttribute("data-guide");
+        if (guide) links[i].setAttribute("href", root + guide);
+      }
     })();
   </script>
 </body>

@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "KTT_GUIDES_AND_PAGES_FILES_READY",
-    "action_required": "KARL_REVIEW_GATED_PAGES_WORKFLOW_AND_GUIDES",
-    "last_agent_run": "GROK: Rebuilt the beginner guides, SEO files, gitignore, and Pages publish list from the earlier funnel overhaul onto master after the Kitchen Table Tech rebrand. Waitlist copy no longer promises an email. Prices in config.js were not edited. Not merged."
+    "current_status": "HOMEPAGE_FREE_GUIDES_LINKED",
+    "action_required": "KARL_REVIEW_FREE_GUIDES_SECTION_BEFORE_MERGE",
+    "last_agent_run": "GROK: Added a Free Guides section on the Kitchen Table Tech homepage. Link text is each guide heading. Paths stay /guides/ from / and /funnel/. config.js was not edited. PR waits for Karl. Not merged."
   }
 }

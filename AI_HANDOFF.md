@@ -10,11 +10,17 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-06 — Free Guides links
+
+- Grok Bot added a Free Guides section to the Kitchen Table Tech homepage on branch `grok/ktt-free-guides-links`. `index.html` and `funnel/index.html` are still the same file. Link text is the heading from each guide file. The hrefs are `/guides/first-15-minute-ai-morning-routine.html` and `/guides/spot-fake-ai-tools.html`. A short script keeps a folder prefix when the site is not at the domain root, so the same file works at `/` and at `/funnel/`. `.github/workflows/deploy-funnel.yml` already copies `guides/*.html` to `guides/` in the Pages artifact and copies `funnel/index.html` to both `/` and `/funnel/`. That workflow was not edited.
+- `config.js` was not edited. No price and no checkout were added to the page. The pull request changes served HTML, so it waits for Karl. It is not merged. Auto-merge is not enabled.
+- `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review.
+
 #### 2026-12-06
 
-- Grok Bot rebuilt the keepers from the earlier funnel overhaul onto current `master` (Kitchen Table Tech, merge `7cda7a4`) on branch `grok/ktt-funnel-keepers` (https://github.com/karllange/argon-autonomous-engine/pull/19). The pull request is not merged. Auto-merge is not enabled. It changes served HTML and `.github/workflows/deploy-funnel.yml`, so it waits for Karl. Pull request #17 was closed with a comment pointing here. Its branch was not deleted.
+- Grok Bot rebuilt the keepers from the earlier funnel overhaul onto current `master` (Kitchen Table Tech, merge `7cda7a4`) on branch `grok/ktt-funnel-keepers` (https://github.com/karllange/argon-autonomous-engine/pull/19). Merged on `master` as `a868572`. Pull request #17 was closed with a comment pointing here. Its branch was not deleted.
 - Carried over: the Pages workflow now also publishes `guides/`, `llms.txt`, and `sitemap.xml` (it already published `robots.txt`). The empty-`leadWebhookUrl` check and the Apps Script host check on source `config.js` stay. The git value stays empty. `.gitignore` ignores env files, key files, and local scratch. Two beginner guides, rebranded to Kitchen Table Tech. Waitlist modal and confirmation no longer say the form will email anyone.
-- Left behind on purpose: `funnel/stack.html` edits, the old homepage rewrite (guide cards, nav, title, and lede), `controller/verify_repo.py`, and the one-line marketing outline edit. The guides are not linked from the homepage. They link to each other and to the waitlist. Sitemap URLs use `https://karllange.github.io/argon-autonomous-engine/`, the address already on the Kitchen Table Tech canonical tag. Master has no separate Kitchen Table Tech domain.
+- Left behind on purpose: `funnel/stack.html` edits, the old homepage rewrite (guide cards, nav, title, and lede), `controller/verify_repo.py`, and the one-line marketing outline edit. That pull request did not link the guides from the homepage. The Free Guides section above does. The guides link to each other and to the waitlist. Sitemap URLs use `https://karllange.github.io/argon-autonomous-engine/`, the address already on the Kitchen Table Tech canonical tag. Master has no separate Kitchen Table Tech domain.
 - `config.js` prices ($97 / $297 / $394) and `mode: "sandbox"` were not edited. No checkout was added. `window.ARGON_CONFIG` was not renamed.
 - `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review.
 
@@ -38,7 +44,8 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl reviews `grok/ktt-funnel-keepers`. It changes served HTML and the Pages workflow, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
+- Karl reviews `grok/ktt-free-guides-links`. It changes served HTML, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
+- `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19).
 - PR #18 (Kitchen Table Tech rebrand) is merged on `master` as `7cda7a4`.
 - Open PR #5 targets `gh-pages` and is unmerged. This work does not include it.
 - Create the GitHub Actions secret `LEAD_WEBHOOK_URL` and merge the gated Pages workflow. The value stays out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Disable the previous Apps Script deployment if it still accepts posts. The deployed `config.js` is public to anyone who loads the site.
@@ -48,7 +55,7 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl reads the two beginner guides and the waitlist confirmation sentence on `grok/ktt-funnel-keepers` before merging. The PR stays open until then.
+- [Phone-Friendly] Karl reads the Free Guides section on the homepage from `/` and from `/funnel/` on `grok/ktt-free-guides-links` before merging. The PR stays open until then.
 - [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL` if it is not already set. Pages already deploys from the GitHub Actions workflow on `master`. Do not paste the URL into the repo.
 
 ### Gemini Review Log
@@ -108,7 +115,18 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 
 ### 2026-12-06 — Grok Bot
 
-- Branch / PR: `grok/ktt-funnel-keepers` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/19. Not merged. Auto-merge is not enabled. Pull request #17 is closed. Its branch was not deleted.
+- Branch / PR: `grok/ktt-free-guides-links` → `master`. Not merged. Auto-merge is not enabled.
+- Pages checked: the Pages artifact assembled the same way `.github/workflows/deploy-funnel.yml` copies files (`funnel/index.html` to both `/` and `/funnel/index.html`, `guides/*.html` to `/guides/`), served locally. Viewports 1440, 390, and 320. Headless Chrome. Placeholder data only.
+- Priority findings:
+  1. The homepage Free Guides section links to the two beginner guides. Link text is the heading in each guide file. Clicked from `/` and from `/funnel/` on the local Pages artifact, both `guides/first-15-minute-ai-morning-routine.html` and `guides/spot-fake-ai-tools.html` returned 200. The same clicks returned 200 when the artifact was served under `/argon-autonomous-engine/`, which is how the project Pages site is mounted.
+  2. No horizontal overflow at 1440, 390, or 320. Scroll width matched the viewport. The section sits under the syllabus and above the footer. The new links are 18px and at least 44px tall. No price text on the page.
+  3. `config.js` was not edited. `controller/verify_repo.py` reports the two `/guides/` hrefs as broken local links because it resolves hrefs from the file's folder. The favicon data-URI report is already on master. The served artifact is the check that matches the Pages layout.
+- Untested: the live GitHub Pages site, because this pull request is not merged. Pages settings, DNS, and auto-merge were not changed. `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run.
+- Screenshots: attached to the pull request. Not committed.
+
+### 2026-12-06 — Grok Bot
+
+- Branch / PR: `grok/ktt-funnel-keepers` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/19. Merged on `master` as `a868572`. Pull request #17 is closed. Its branch was not deleted.
 - Pages checked: local assemble of the Pages artifact (the same copy steps as `.github/workflows/deploy-funnel.yml`). Homepage, `/funnel/index.html`, both guides. Placeholder email `audit@example.com`. No card entered.
 - Priority findings:
   1. Waitlist modal reads "Email only. Submitting this form does not send you a message." After a local accept of the form post, the confirmation is "You're on the list. This form does not send you an email." With an empty address in git `config.js`, the email stays and the retry sentence shows. The page does not render a price or a checkout button.
