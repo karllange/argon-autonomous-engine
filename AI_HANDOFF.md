@@ -10,6 +10,14 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-06
+
+- Grok Bot rebuilt the keepers from the earlier funnel overhaul onto current `master` (Kitchen Table Tech, merge `7cda7a4`) on branch `grok/ktt-funnel-keepers`. The pull request is not merged. Auto-merge is not enabled. It changes served HTML and `.github/workflows/deploy-funnel.yml`, so it waits for Karl.
+- Carried over: the Pages workflow now also publishes `guides/`, `llms.txt`, and `sitemap.xml` (it already published `robots.txt`). The empty-`leadWebhookUrl` check and the Apps Script host check on source `config.js` stay. The git value stays empty. `.gitignore` ignores env files, key files, and local scratch. Two beginner guides, rebranded to Kitchen Table Tech. Waitlist modal and confirmation no longer say the form will email anyone.
+- Left behind on purpose: `funnel/stack.html` edits, the old homepage rewrite (guide cards, nav, title, and lede), `controller/verify_repo.py`, and the one-line marketing outline edit. The guides are not linked from the homepage. They link to each other and to the waitlist. Sitemap URLs use `https://karllange.github.io/argon-autonomous-engine/`, the address already on the Kitchen Table Tech canonical tag. Master has no separate Kitchen Table Tech domain.
+- `config.js` prices ($97 / $297 / $394) and `mode: "sandbox"` were not edited. No checkout was added. `window.ARGON_CONFIG` was not renamed.
+- `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review.
+
 #### 2026-12-05
 
 - Grok Bot rebranded the public landing page from ARGON to Kitchen Table Tech, a product of Realistic Solutions, Inc., on branch `grok/kitchen-table-tech` (PR https://github.com/karllange/argon-autonomous-engine/pull/18). Edited `index.html` and `funnel/index.html` only for the page (same file in both places), plus this handoff and `engine_state.json` status flags. Title, meta description, and Open Graph tags use the new name. A sticky top-bar link reads "← Back to Realistic Solutions, Inc." and points at `https://realistic-solutions-hq.pages.dev`. No `/hq` path.
@@ -30,8 +38,9 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl verifies the Kitchen Table Tech trademark sentence and the Realistic Solutions link on `grok/kitchen-table-tech`, then decides whether to merge. The PR changes served HTML, so it waits. Do not merge it from the agent side.
-- Open PR #17 (`grok/argon-funnel-overhaul` → `master`) also edits the homepage and is unmerged. Open PR #5 targets `gh-pages` and is unmerged. This rebrand does not include either branch.
+- Karl reviews `grok/ktt-funnel-keepers`. It changes served HTML and the Pages workflow, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
+- PR #18 (Kitchen Table Tech rebrand) is merged on `master` as `7cda7a4`.
+- Open PR #5 targets `gh-pages` and is unmerged. This work does not include it.
 - Create the GitHub Actions secret `LEAD_WEBHOOK_URL` and merge the gated Pages workflow. The value stays out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Disable the previous Apps Script deployment if it still accepts posts. The deployed `config.js` is public to anyone who loads the site.
 - Karl's decisions before live Stripe: refund policy text, live Payment Links, and pricing for the new training.
 - `kit-draft/` is a draft and is not linked from the site or published to Pages. It is not ready as a paid deliverable.
@@ -39,7 +48,7 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl reads the Kitchen Table Tech landing page on `grok/kitchen-table-tech` and confirms the trademark line and the link to Realistic Solutions, Inc. before merging. The PR stays open until then.
+- [Phone-Friendly] Karl reads the two beginner guides and the waitlist confirmation sentence on `grok/ktt-funnel-keepers` before merging. The PR stays open until then.
 - [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL` if it is not already set. Pages already deploys from the GitHub Actions workflow on `master`. Do not paste the URL into the repo.
 
 ### Gemini Review Log
@@ -96,6 +105,17 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Untested:
 - Screenshots:
 ```
+
+### 2026-12-06 — Grok Bot
+
+- Branch / PR: `grok/ktt-funnel-keepers` → `master`. Not merged. Auto-merge is not enabled.
+- Pages checked: local assemble of the Pages artifact (the same copy steps as `.github/workflows/deploy-funnel.yml`). Homepage, `/funnel/index.html`, both guides. Placeholder email `audit@example.com`. No card entered.
+- Priority findings:
+  1. Waitlist modal reads "Email only. Submitting this form does not send you a message." After a local accept of the form post, the confirmation is "You're on the list. This form does not send you an email." With an empty address in git `config.js`, the email stays and the retry sentence shows. The page does not render a price or a checkout button.
+  2. Both guides use the Kitchen Table Tech name, the Realistic Solutions back link already on `master`, and the github.io canonical host already on `master`. They do not link to `funnel/stack.html`. `window.ARGON_CONFIG` is still the config object name.
+  3. The assemble output contains both guides, `llms.txt`, `sitemap.xml`, and `robots.txt`. Sitemap locations match files in that output. Source `config.js` still has an empty `leadWebhookUrl` and no Apps Script host. The prices in `config.js` were not edited.
+- Untested: a live card payment, and delivery to a real lead endpoint. The address is not written here. GitHub Pages was not redeployed. Pages settings, DNS, and auto-merge were not changed.
+- Gemini review: `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review. No refund, guarantee, statistic, or testimonial was added.
 
 ### 2026-12-05 — Grok Bot
 
