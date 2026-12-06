@@ -12,7 +12,7 @@ Every agent updates this section at the end of each session.
 
 #### 2026-12-06
 
-- Grok Bot rebuilt the keepers from the earlier funnel overhaul onto current `master` (Kitchen Table Tech, merge `7cda7a4`) on branch `grok/ktt-funnel-keepers`. The pull request is not merged. Auto-merge is not enabled. It changes served HTML and `.github/workflows/deploy-funnel.yml`, so it waits for Karl.
+- Grok Bot rebuilt the keepers from the earlier funnel overhaul onto current `master` (Kitchen Table Tech, merge `7cda7a4`) on branch `grok/ktt-funnel-keepers` (https://github.com/karllange/argon-autonomous-engine/pull/19). The pull request is not merged. Auto-merge is not enabled. It changes served HTML and `.github/workflows/deploy-funnel.yml`, so it waits for Karl. Pull request #17 was closed with a comment pointing here. Its branch was not deleted.
 - Carried over: the Pages workflow now also publishes `guides/`, `llms.txt`, and `sitemap.xml` (it already published `robots.txt`). The empty-`leadWebhookUrl` check and the Apps Script host check on source `config.js` stay. The git value stays empty. `.gitignore` ignores env files, key files, and local scratch. Two beginner guides, rebranded to Kitchen Table Tech. Waitlist modal and confirmation no longer say the form will email anyone.
 - Left behind on purpose: `funnel/stack.html` edits, the old homepage rewrite (guide cards, nav, title, and lede), `controller/verify_repo.py`, and the one-line marketing outline edit. The guides are not linked from the homepage. They link to each other and to the waitlist. Sitemap URLs use `https://karllange.github.io/argon-autonomous-engine/`, the address already on the Kitchen Table Tech canonical tag. Master has no separate Kitchen Table Tech domain.
 - `config.js` prices ($97 / $297 / $394) and `mode: "sandbox"` were not edited. No checkout was added. `window.ARGON_CONFIG` was not renamed.
@@ -108,7 +108,7 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 
 ### 2026-12-06 — Grok Bot
 
-- Branch / PR: `grok/ktt-funnel-keepers` → `master`. Not merged. Auto-merge is not enabled.
+- Branch / PR: `grok/ktt-funnel-keepers` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/19. Not merged. Auto-merge is not enabled. Pull request #17 is closed. Its branch was not deleted.
 - Pages checked: local assemble of the Pages artifact (the same copy steps as `.github/workflows/deploy-funnel.yml`). Homepage, `/funnel/index.html`, both guides. Placeholder email `audit@example.com`. No card entered.
 - Priority findings:
   1. Waitlist modal reads "Email only. Submitting this form does not send you a message." After a local accept of the form post, the confirmation is "You're on the list. This form does not send you an email." With an empty address in git `config.js`, the email stays and the retry sentence shows. The page does not render a price or a checkout button.
