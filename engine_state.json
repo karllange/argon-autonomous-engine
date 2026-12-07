@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "HOMEPAGE_FREE_GUIDES_LINKED",
-    "action_required": "KARL_REVIEW_FREE_GUIDES_SECTION_BEFORE_MERGE",
-    "last_agent_run": "GROK: Added a Free Guides section on the Kitchen Table Tech homepage in pull request 20. Link text is each guide heading. Paths stay /guides/ from / and /funnel/. config.js was not edited. PR waits for Karl. Not merged."
+    "current_status": "PAGES_NODE24_ACTIONS_PR_READY",
+    "action_required": "KARL_REVIEW_PAGES_NODE24_ACTIONS_PR_BEFORE_MERGE",
+    "last_agent_run": "CURSOR: Fixed Sync Funnel to GitHub Pages after a868572 sync-pages failure. Annotations were deploy-pages Deployment failed try again later plus Node 20 deprecation. Bumped checkout/configure-pages/upload-pages-artifact/deploy-pages to Node 24 releases with include-hidden-files for .nojekyll. Paths and config.js unchanged. PR gated."
   }
 }

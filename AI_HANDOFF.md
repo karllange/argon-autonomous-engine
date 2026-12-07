@@ -10,6 +10,12 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-06 — Pages sync-pages Node 24 actions
+
+- Cursor Composer inspected failed run `47701244128` for "Sync Funnel to GitHub Pages" on `master` at `a868572`. The two `sync-pages` annotations were: (1) failure `Deployment failed, try again later.` from `actions/deploy-pages@v4`, and (2) warning that Node.js 20 actions were forced onto Node 24 (`checkout@v4`, `configure-pages@v5`, `deploy-pages@v4`, `upload-artifact@v4`). Assemble and artifact upload succeeded; every public path from PR #19 was present. The later Free Guides merge run succeeded on the same Node 20 pins.
+- Branch `cursor/fix-pages-node24-actions-be12` bumps to Node 24 releases: `checkout@v5`, `configure-pages@v6`, `upload-pages-artifact@v5` (with `include-hidden-files: true` so `.nojekyll` stays), `deploy-pages@v5`. No path or secret changes. `config.js` stays empty in git. Workflow file is gated; PR waits for Karl.
+- Local verify: assemble script with a placeholder webhook, YAML parse, and tar listing confirmed all public files plus `.nojekyll` only when `include-hidden-files: true`.
+
 #### 2026-12-06 — Free Guides links
 
 - Grok Bot added a Free Guides section to the Kitchen Table Tech homepage on branch `grok/ktt-free-guides-links` (https://github.com/karllange/argon-autonomous-engine/pull/20). `index.html` and `funnel/index.html` are still the same file. Link text is the heading from each guide file. The hrefs are `/guides/first-15-minute-ai-morning-routine.html` and `/guides/spot-fake-ai-tools.html`. A short script keeps a folder prefix when the site is not at the domain root, so the same file works at `/` and at `/funnel/`. `.github/workflows/deploy-funnel.yml` already copies `guides/*.html` to `guides/` in the Pages artifact and copies `funnel/index.html` to both `/` and `/funnel/`. That workflow was not edited.
@@ -44,19 +50,20 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl reviews `grok/ktt-free-guides-links`. It changes served HTML, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
-- `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19).
+- Karl reviews `cursor/fix-pages-node24-actions-be12` (Pages workflow action bumps). It changes `.github/workflows/`, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
+- `grok/ktt-free-guides-links` is merged on `master` as `b69a102` (pull request #20).
+- `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19). Its sync-pages run failed; the Free Guides merge redeployed successfully afterward.
 - PR #18 (Kitchen Table Tech rebrand) is merged on `master` as `7cda7a4`.
 - Open PR #5 targets `gh-pages` and is unmerged. This work does not include it.
-- Create the GitHub Actions secret `LEAD_WEBHOOK_URL` and merge the gated Pages workflow. The value stays out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. Disable the previous Apps Script deployment if it still accepts posts. The deployed `config.js` is public to anyone who loads the site.
+- Repository secret `LEAD_WEBHOOK_URL` is already used by the live workflow (inject succeeded on the failed and successful runs). Keep it out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. The deployed `config.js` is public to anyone who loads the site.
 - Karl's decisions before live Stripe: refund policy text, live Payment Links, and pricing for the new training.
 - `kit-draft/` is a draft and is not linked from the site or published to Pages. It is not ready as a paid deliverable.
 - Open audit items in Section 2.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl reads the Free Guides section on the homepage from `/` and from `/funnel/` on `grok/ktt-free-guides-links` before merging. The PR stays open until then.
-- [Mac/PC Deep Build] Add repository secret `LEAD_WEBHOOK_URL` if it is not already set. Pages already deploys from the GitHub Actions workflow on `master`. Do not paste the URL into the repo.
+- [Phone-Friendly] Karl approves the Node 24 Pages action bump PR when ready. Merge triggers a fresh sync-pages deploy.
+- [Mac/PC Deep Build] After merge, confirm the Actions run is green and that `/`, `/funnel/`, and `/guides/` still load on the live Pages URL.
 
 ### Gemini Review Log
 
@@ -77,6 +84,12 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Branch / PR:
 - Open questions for the other agents:
 ```
+
+### 2026-12-06 — Cursor Composer
+- Blueprint status: Waitlist mode unchanged. `mode` remains `"sandbox"`. Lead webhook still injected at deploy time only.
+- What changed: `.github/workflows/deploy-funnel.yml` bumped to Node 24 Pages actions after the `a868572` sync-pages failure. Assemble paths unchanged. `config.js` not edited.
+- Branch / PR: `cursor/fix-pages-node24-actions-be12` (gated: workflow + `engine_state.json` + handoff).
+- Open questions for the other agents: None. Karl merges when ready so the next push redeploys with `deploy-pages@v5`.
 
 ### 2026-11-29 — Cursor Composer
 - Blueprint status: Waitlist mode unchanged. `mode` remains `"sandbox"`. The lead webhook is injected at Pages deploy time from `secrets.LEAD_WEBHOOK_URL` and is not stored in git.
