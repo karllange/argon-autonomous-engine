@@ -10,10 +10,16 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-06 — Pages sync-pages fix verified on master
+
+- Cursor Composer re-pulled failed run `47701244128` ("Sync Funnel to GitHub Pages" on `master` at `a868572`). Exact `sync-pages` annotations: (1) failure `Deployment failed, try again later.` (`.github#24`, `actions/deploy-pages@v4`), (2) warning Node.js 20 deprecated / forced onto Node 24 for `checkout@v4`, `configure-pages@v5`, `deploy-pages@v4`, `upload-artifact@v4` (`.github#4`). Assemble and artifact upload succeeded; public paths from PR #19 were present. Not a missing-file bug.
+- Fix already on `master` as `a21d16a` (PR #22): `checkout@v5`, `configure-pages@v6`, `upload-pages-artifact@v5` + `include-hidden-files: true`, `deploy-pages@v5`. Post-merge run `47761740544` succeeded with zero annotations. No further workflow change in this session.
+- Handoff/pending tasks updated to drop the stale "PR waits for Karl" note for the Node 24 bump.
+
 #### 2026-12-06 — Pages sync-pages Node 24 actions
 
 - Cursor Composer inspected failed run `47701244128` for "Sync Funnel to GitHub Pages" on `master` at `a868572`. The two `sync-pages` annotations were: (1) failure `Deployment failed, try again later.` from `actions/deploy-pages@v4`, and (2) warning that Node.js 20 actions were forced onto Node 24 (`checkout@v4`, `configure-pages@v5`, `deploy-pages@v4`, `upload-artifact@v4`). Assemble and artifact upload succeeded; every public path from PR #19 was present. The later Free Guides merge run succeeded on the same Node 20 pins.
-- Branch `cursor/fix-pages-node24-actions-be12` bumps to Node 24 releases: `checkout@v5`, `configure-pages@v6`, `upload-pages-artifact@v5` (with `include-hidden-files: true` so `.nojekyll` stays), `deploy-pages@v5`. No path or secret changes. `config.js` stays empty in git. Workflow file is gated; PR waits for Karl.
+- Branch `cursor/fix-pages-node24-actions-be12` bumps to Node 24 releases: `checkout@v5`, `configure-pages@v6`, `upload-pages-artifact@v5` (with `include-hidden-files: true` so `.nojekyll` stays), `deploy-pages@v5`. No path or secret changes. `config.js` stays empty in git. Merged on `master` as `a21d16a` (PR #22); post-merge sync-pages run green.
 - Local verify: assemble script with a placeholder webhook, YAML parse, and tar listing confirmed all public files plus `.nojekyll` only when `include-hidden-files: true`.
 
 #### 2026-12-06 — Free Guides links
@@ -50,9 +56,9 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl reviews `cursor/fix-pages-node24-actions-be12` (Pages workflow action bumps). It changes `.github/workflows/`, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
+- PR #22 (Node 24 Pages actions) is merged on `master` as `a21d16a`. Post-merge sync-pages run `47761740544` succeeded with no annotations.
 - `grok/ktt-free-guides-links` is merged on `master` as `b69a102` (pull request #20).
-- `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19). Its sync-pages run failed; the Free Guides merge redeployed successfully afterward.
+- `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19). Its sync-pages run failed; Free Guides merge and PR #22 both redeployed successfully afterward.
 - PR #18 (Kitchen Table Tech rebrand) is merged on `master` as `7cda7a4`.
 - Open PR #5 targets `gh-pages` and is unmerged. This work does not include it.
 - Repository secret `LEAD_WEBHOOK_URL` is already used by the live workflow (inject succeeded on the failed and successful runs). Keep it out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. The deployed `config.js` is public to anyone who loads the site.
@@ -62,8 +68,8 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl approves the Node 24 Pages action bump PR when ready. Merge triggers a fresh sync-pages deploy.
-- [Mac/PC Deep Build] After merge, confirm the Actions run is green and that `/`, `/funnel/`, and `/guides/` still load on the live Pages URL.
+- [Phone-Friendly] Spot-check live Pages `/`, `/funnel/`, and `/guides/` after the green PR #22 deploy.
+- [Mac/PC Deep Build] No further Pages workflow change needed for the a868572 sync-pages failure.
 
 ### Gemini Review Log
 

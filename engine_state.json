@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "PAGES_NODE24_ACTIONS_PR_READY",
-    "action_required": "KARL_REVIEW_PAGES_NODE24_ACTIONS_PR_BEFORE_MERGE",
-    "last_agent_run": "CURSOR: Fixed Sync Funnel to GitHub Pages after a868572 sync-pages failure. Annotations were deploy-pages Deployment failed try again later plus Node 20 deprecation. Bumped checkout/configure-pages/upload-pages-artifact/deploy-pages to Node 24 releases with include-hidden-files for .nojekyll. Paths and config.js unchanged. PR gated."
+    "current_status": "PAGES_SYNC_NODE24_VERIFIED",
+    "action_required": "KARL_SPOT_CHECK_LIVE_PAGES_AFTER_NODE24_DEPLOY",
+    "last_agent_run": "CURSOR: Re-audited a868572 sync-pages failure (deploy-pages Deployment failed + Node 20 deprecation). Fix already on master as a21d16a (PR #22). Post-merge run 47761740544 green with zero annotations. No workflow redo. Handoff updated."
   }
 }
