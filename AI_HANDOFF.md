@@ -12,7 +12,7 @@ Every agent updates this section at the end of each session.
 
 #### 2026-12-07 — Guide links without JavaScript
 
-- Grok Bot replaced the Free Guides hrefs on branch `grok/ktt-guide-links-relative`. `index.html` and `funnel/index.html` stay the same file. The hrefs are `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. The client rewrite script is removed. `.github/workflows/deploy-funnel.yml` still copies `funnel/index.html` to both `/` and `/funnel/`, so one directory-relative path cannot be correct at both addresses. The repository path is the one already used by the page canonical URL. That workflow was not edited.
+- Grok Bot replaced the Free Guides hrefs on branch `grok/ktt-guide-links-relative` (https://github.com/karllange/argon-autonomous-engine/pull/21). `index.html` and `funnel/index.html` stay the same file. The hrefs are `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. The client rewrite script is removed. `.github/workflows/deploy-funnel.yml` still copies `funnel/index.html` to both `/` and `/funnel/`, so one directory-relative path cannot be correct at both addresses. The repository path is the one already used by the page canonical URL. That workflow was not edited.
 - Checked with JavaScript off. The Pages artifact was assembled with the workflow's copy steps and served under `/argon-autonomous-engine/`. From `/` and from `/funnel/`, both resolved guide URLs returned 200. A request to `/guides/` (the old href, at the domain root) returned 404.
 - `config.js` was not edited. `funnel/stack.html` was not edited. No price and no checkout were added. The pull request changes served HTML, so it waits for Karl. It is not merged. Auto-merge is not enabled.
 - `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review.
@@ -123,7 +123,7 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 
 ### 2026-12-07 — Grok Bot
 
-- Branch / PR: `grok/ktt-guide-links-relative` → `master`. Not merged. Auto-merge is not enabled.
+- Branch / PR: `grok/ktt-guide-links-relative` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/21. Not merged. Auto-merge is not enabled.
 - Pages checked: Pages artifact assembled with the copy steps in `.github/workflows/deploy-funnel.yml`, served locally under `/argon-autonomous-engine/`. HTML was read with no JavaScript. Resolved hrefs were requested with curl. Pages: `/argon-autonomous-engine/`, `/argon-autonomous-engine/index.html`, `/argon-autonomous-engine/funnel/`, `/argon-autonomous-engine/funnel/index.html`.
 - Priority findings:
   1. Both Free Guides hrefs are `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. From the root page and from `/funnel/`, each resolved URL returned 200. The rewrite script is gone, so the href in the file is the href a crawler follows.
