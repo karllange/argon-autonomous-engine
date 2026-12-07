@@ -482,8 +482,8 @@
       <div class="wrap">
         <h2 id="guides-heading">Free Guides</h2>
         <ul class="guide-list">
-          <li><a data-guide="guides/first-15-minute-ai-morning-routine.html" href="/guides/first-15-minute-ai-morning-routine.html">Your First 15-Minute AI Morning Routine (Inbox, Calendar &amp; Daily Priorities Without Coding)</a></li>
-          <li><a data-guide="guides/spot-fake-ai-tools.html" href="/guides/spot-fake-ai-tools.html">How to Spot Fake AI Tools vs. Real Time-Savers (A Beginner's Checklist)</a></li>
+          <li><a href="/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html">Your First 15-Minute AI Morning Routine (Inbox, Calendar &amp; Daily Priorities Without Coding)</a></li>
+          <li><a href="/argon-autonomous-engine/guides/spot-fake-ai-tools.html">How to Spot Fake AI Tools vs. Real Time-Savers (A Beginner's Checklist)</a></li>
         </ul>
       </div>
     </section>
@@ -620,19 +620,6 @@
           emailInput.focus();
         });
       });
-    })();
-  </script>
-  <script>
-    (function () {
-      var path = location.pathname.replace(/\/index\.html$/i, "/");
-      var root = path;
-      if (/\/funnel\/?$/.test(root)) root = root.replace(/\/funnel\/?$/, "/");
-      if (root.slice(-1) !== "/") root += "/";
-      var links = document.querySelectorAll("[data-guide]");
-      for (var i = 0; i < links.length; i++) {
-        var guide = links[i].getAttribute("data-guide");
-        if (guide) links[i].setAttribute("href", root + guide);
-      }
     })();
   </script>
 </body>
