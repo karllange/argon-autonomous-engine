@@ -24,7 +24,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # Public artifact: config.js, the homepage (also at /funnel/),
       # the beginner guides, robots.txt, sitemap.xml, and llms.txt.
@@ -38,6 +38,10 @@ jobs:
       # This workflow cannot set a per-file Content-Type header.
       # GitHub Pages serves .txt as text/plain from the file extension.
       # .html is text/html and .xml is application/xml. llms.txt relies on that.
+      #
+      # Pages actions are pinned to Node 24 releases. The a868572 sync-pages
+      # failure annotated Node 20 deprecation plus "Deployment failed, try
+      # again later" from deploy-pages@v4 forced onto Node 24.
       - name: Assemble public site
         env:
           LEAD_WEBHOOK_URL: ${{ secrets.LEAD_WEBHOOK_URL }}
@@ -98,13 +102,15 @@ jobs:
           PY
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/argon-public
+          # Keep .nojekyll. v5 excludes dotfiles unless this is true.
+          include-hidden-files: true
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
