@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "PAGES_DEPLOY_RETRY_READY",
-    "action_required": "KARL_REVIEW_DEPLOY_RETRY_BEFORE_MERGE",
-    "last_agent_run": "GROK: Run 47701244128 failed at deploy-pages with try again later after a good artifact. The next master deploy succeeded on the same pins. Added one deploy-pages retry in pull request 24. config.js stays empty. PR waits for Karl. Not merged."
+    "current_status": "HOMEPAGE_GUIDE_LINKS_USE_PROJECT_PATH",
+    "action_required": "KARL_REVIEW_GUIDE_LINK_PATHS_BEFORE_MERGE",
+    "last_agent_run": "GROK: Free Guides hrefs now use the /argon-autonomous-engine/guides/ path so they resolve on GitHub Pages without JavaScript. The rewrite script was removed. config.js was not edited. Pull request 21 waits for Karl. Not merged. Master note: Run 47701244128 failed at deploy-pages with try again later after a good artifact. The next master deploy succeeded on the same pins. Added one deploy-pages retry in pull request 24, merged as 1739905. config.js stays empty. PR 21 was synced with master after PR 24. Notes conflicts resolved. Local Pages assemble returned 200 for both guide URLs from / and /funnel/."
   }
 }

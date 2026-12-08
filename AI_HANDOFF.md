@@ -10,12 +10,26 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-08 — PR #21 notes reconciled with master
+
+- Merged `origin/master` (`1739905`, pull request #24) into `grok/ktt-guide-links-relative` (https://github.com/karllange/argon-autonomous-engine/pull/21) on the evening of Dec 7, 2026 Pacific. The only conflicts were `AI_HANDOFF.md` and `engine_state.json`. Both sides' log entries are kept. No duplicate section headings were added, and no conflict markers remain. There is no Pages preview for this pull request, because Pages deploys only from `master`.
+- Pull request #24 is merged. This branch includes the one `deploy-pages` retry from that merge. `config.js` was not edited. `leadWebhookUrl` in git stays `""`.
+- Pull request #21 still changes served HTML (`index.html` and `funnel/index.html`). It waits for Karl. Auto-merge is not enabled. Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks (this workflow runs on push to `master`, not on pull requests).
+- Local check after the merge: the Pages copy steps were run and the folder was served under `/argon-autonomous-engine/` with JavaScript off. Both guide URLs returned 200 from `/` and from `/funnel/`. `/guides/spot-fake-ai-tools.html` returned 404. `index.html` and `funnel/index.html` are the same file. `node --check config.js` passed. The workflow YAML parsed. Git `config.js` still has an empty `leadWebhookUrl`. `controller/verify_repo.py` still reports the project-path hrefs and the inline favicon data URI as broken local links, because it resolves hrefs on disk. The served artifact is the check that matches the Pages layout.
+
 #### 2026-12-08 — Deploy retry and PR #21 re-check
 
 - Grok Bot read Actions run [47701244128](https://github.com/karllange/argon-autonomous-engine/actions/runs/47701244128) (`a868572`, PR #19 merge). Assemble and artifact upload succeeded. `deploy-pages` then logged `Deployment failed, try again later.` on the first status check. A Node.js 20 warning was printed after that error, during job cleanup. The next master deploy, [47713617543](https://github.com/karllange/argon-autonomous-engine/actions/runs/47713617543) (`b69a102`), succeeded with the same action pins. [47761740544](https://github.com/karllange/argon-autonomous-engine/actions/runs/47761740544) (`a21d16a`, PR #22) also succeeded. Concurrency group `pages` with `cancel-in-progress: false` was already in the workflow. This branch adds one retry of `deploy-pages` after 30 seconds. Pull request: https://github.com/karllange/argon-autonomous-engine/pull/24 . Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks (none until a push to `master`, because this workflow does not run on pull requests). The secret is still injected only into the Pages copy. `config.js` in git stays empty. The host check on source `config.js` stays.
 - Pull request #21: https://github.com/karllange/argon-autonomous-engine/pull/21 . Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks (no check runs; this workflow runs on push to `master`, not on pull requests). It is behind `master` by 2 commits and conflicts in `AI_HANDOFF.md` and `engine_state.json`. `index.html` and `funnel/index.html` merge. Re-checked with JavaScript off under `/argon-autonomous-engine/`: both guide links returned 200 from `/` and from `/funnel/`. Not ready for a clean manual merge until those two files are resolved. There is no Pages preview for a pull request.
 - Live site from current `master`, not from PR #21: https://karllange.github.io/argon-autonomous-engine/ and https://karllange.github.io/argon-autonomous-engine/funnel/ .
 - A scan of the current tree and of `master` history found no committed deployment URL. Mentions of the Apps Script host are the checks in the workflow and `controller/verify_repo.py`, plus notes that the value was not written down. `config.js` `leadWebhookUrl` is `""`.
+
+#### 2026-12-07 — Guide links without JavaScript
+
+- Grok Bot replaced the Free Guides hrefs on branch `grok/ktt-guide-links-relative` (https://github.com/karllange/argon-autonomous-engine/pull/21). `index.html` and `funnel/index.html` stay the same file. The hrefs are `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. The client rewrite script is removed. `.github/workflows/deploy-funnel.yml` still copies `funnel/index.html` to both `/` and `/funnel/`, so one directory-relative path cannot be correct at both addresses. The repository path is the one already used by the page canonical URL. That workflow was not edited.
+- Checked with JavaScript off. The Pages artifact was assembled with the workflow's copy steps and served under `/argon-autonomous-engine/`. From `/` and from `/funnel/`, both resolved guide URLs returned 200. A request to `/guides/` (the old href, at the domain root) returned 404.
+- `config.js` was not edited. `funnel/stack.html` was not edited. No price and no checkout were added. The pull request changes served HTML, so it waits for Karl. It is not merged. Auto-merge is not enabled.
+- `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review.
 
 #### 2026-12-06 — Pages sync-pages fix verified on master
 
@@ -32,7 +46,7 @@ Every agent updates this section at the end of each session.
 #### 2026-12-06 — Free Guides links
 
 - Grok Bot added a Free Guides section to the Kitchen Table Tech homepage on branch `grok/ktt-free-guides-links` (https://github.com/karllange/argon-autonomous-engine/pull/20). `index.html` and `funnel/index.html` are still the same file. Link text is the heading from each guide file. The hrefs are `/guides/first-15-minute-ai-morning-routine.html` and `/guides/spot-fake-ai-tools.html`. A short script keeps a folder prefix when the site is not at the domain root, so the same file works at `/` and at `/funnel/`. `.github/workflows/deploy-funnel.yml` already copies `guides/*.html` to `guides/` in the Pages artifact and copies `funnel/index.html` to both `/` and `/funnel/`. That workflow was not edited.
-- `config.js` was not edited. No price and no checkout were added to the page. The pull request changes served HTML, so it waits for Karl. It is not merged. Auto-merge is not enabled.
+- `config.js` was not edited. No price and no checkout were added to the page. Merged on `master` as `b69a102`. The `/guides/` hrefs in that merge 404 on the project site when JavaScript is off. The 2026-12-07 entry above replaces them.
 - `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run. No copy was changed to satisfy a review.
 
 #### 2026-12-06
@@ -63,8 +77,8 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl reviews `feature/grok/harden-deploy-funnel` (https://github.com/karllange/argon-autonomous-engine/pull/24). Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks . It changes the Pages workflow, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
-- Pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) is open. Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks . It conflicts with `master` on `AI_HANDOFF.md` and `engine_state.json`. Not ready for a clean manual merge until those are resolved. The guide links were re-checked.
+- Karl reviews `grok/ktt-guide-links-relative` (https://github.com/karllange/argon-autonomous-engine/pull/21). Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks . It changes served HTML, so it waits. Do not merge it from the agent side. Do not enable auto-merge. The `AI_HANDOFF.md` and `engine_state.json` conflicts with `master` are resolved on this branch. The guide links were re-checked.
+- Pull request #24 (`feature/grok/harden-deploy-funnel`, https://github.com/karllange/argon-autonomous-engine/pull/24) is merged on `master` as `1739905`. The one `deploy-pages` retry is on this branch through that merge. Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks .
 - PR #22 (Node 24 Pages actions) is merged on `master` as `a21d16a`. Post-merge sync-pages run `47761740544` succeeded with no annotations.
 - `grok/ktt-free-guides-links` is merged on `master` as `b69a102` (pull request #20).
 - `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19). Its sync-pages run failed; Free Guides merge and PR #22 both redeployed successfully afterward.
@@ -77,8 +91,8 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl reads pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) and pull request #24 (https://github.com/karllange/argon-autonomous-engine/pull/24). Do not merge either from the agent side. PR #21 needs the handoff and `engine_state.json` conflicts resolved first.
-- [Mac/PC Deep Build] After the deploy-retry pull request merges, the next `master` push is the check. Run page: https://github.com/karllange/argon-autonomous-engine/actions/workflows/deploy-funnel.yml .
+- [Phone-Friendly] Karl reads pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) and opens the homepage and `/funnel/` with JavaScript off to confirm both Free Guides links. The handoff and `engine_state.json` conflicts are resolved. The pull request changes served HTML, so it stays open. Do not merge it from the agent side. Pull request #24 is already merged.
+- [Mac/PC Deep Build] Pull request #24 is on `master` as `1739905`. The next push to `master`, including a merge of pull request #21, is the Pages check. Run page: https://github.com/karllange/argon-autonomous-engine/actions/workflows/deploy-funnel.yml . Do not paste `LEAD_WEBHOOK_URL` into the repo.
 
 ### Gemini Review Log
 
@@ -141,6 +155,16 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Screenshots:
 ```
 
+### 2026-12-08 — Grok Bot — guide links after the master merge
+
+- Branch / PR: `grok/ktt-guide-links-relative` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/21. Not merged. Auto-merge is not enabled. `origin/master` (`1739905`, pull request #24) is merged into this branch. `AI_HANDOFF.md` and `engine_state.json` no longer conflict.
+- Pages checked: the copy steps in `.github/workflows/deploy-funnel.yml`, served locally under `/argon-autonomous-engine/`. HTML was read with no JavaScript. Resolved hrefs were requested from `/argon-autonomous-engine/` and from `/argon-autonomous-engine/funnel/`.
+- Priority findings:
+  1. Both Free Guides hrefs are still `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. Each resolved URL returned 200. `/guides/spot-fake-ai-tools.html` on that server returned 404.
+  2. The workflow file matches `master`, including the one `deploy-pages` retry. Git `config.js` still has an empty `leadWebhookUrl`. A placeholder was written only into the temp artifact copy.
+  3. `controller/verify_repo.py` still reports those project-path hrefs, and the inline favicon data URI, as broken local links. It resolves hrefs on disk. The served artifact is the check that matches the Pages layout.
+- Untested: the live GitHub Pages site, because this pull request is not merged. Pages settings, DNS, and auto-merge were not changed. `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run.
+
 ### 2026-12-08 — Grok Bot
 
 - Branch / PR: `feature/grok/harden-deploy-funnel` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/24 . Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks . Not merged. Auto-merge is not enabled. Pull request #21: https://github.com/karllange/argon-autonomous-engine/pull/21 . Its checks page: https://github.com/karllange/argon-autonomous-engine/pull/21/checks .
@@ -150,6 +174,17 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
   2. PR #21 guide hrefs are `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. From `/argon-autonomous-engine/` and from `/argon-autonomous-engine/funnel/`, both resolved URLs returned 200. No check runs on that pull request. `mergeable_state` is dirty: `AI_HANDOFF.md` and `engine_state.json` changed on both sides. The homepage files merge. Not ready for a clean manual merge.
   3. Current tree and `master` history have no committed deployment URL. `config.js` `leadWebhookUrl` is `""`. The workflow still refuses a non-empty source value and still rejects the Apps Script host in source `config.js`.
 - Untested: a live retry, because this pull request is not merged and does not deploy from the branch. Pages settings, DNS, and auto-merge were not changed.
+
+### 2026-12-07 — Grok Bot
+
+- Branch / PR: `grok/ktt-guide-links-relative` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/21. Not merged. Auto-merge is not enabled.
+- Pages checked: Pages artifact assembled with the copy steps in `.github/workflows/deploy-funnel.yml`, served locally under `/argon-autonomous-engine/`. HTML was read with no JavaScript. Resolved hrefs were requested with curl. Pages: `/argon-autonomous-engine/`, `/argon-autonomous-engine/index.html`, `/argon-autonomous-engine/funnel/`, `/argon-autonomous-engine/funnel/index.html`.
+- Priority findings:
+  1. Both Free Guides hrefs are `/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html` and `/argon-autonomous-engine/guides/spot-fake-ai-tools.html`. From the root page and from `/funnel/`, each resolved URL returned 200. The rewrite script is gone, so the href in the file is the href a crawler follows.
+  2. A request for `/guides/spot-fake-ai-tools.html` on that same server returned 404. That is the old root href, which leaves the project site.
+  3. `config.js` and `funnel/stack.html` were not edited. The page text has no price. The Pages workflow was not edited.
+- Untested: the live GitHub Pages site, because this pull request is not merged. Pages settings, DNS, and auto-merge were not changed. `/home/box/tools/gemini_review.py` is not on this machine, so the gemini-3.5-flash review did not run.
+- Screenshots: none. This check was the resolved URLs, not a layout change.
 
 ### 2026-12-06 — Grok Bot
 
