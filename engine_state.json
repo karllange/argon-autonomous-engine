@@ -65,8 +65,8 @@
     "sales": 0
   },
   "self_healing_flags": {
-    "current_status": "PAGES_SYNC_NODE24_VERIFIED",
-    "action_required": "KARL_SPOT_CHECK_LIVE_PAGES_AFTER_NODE24_DEPLOY",
-    "last_agent_run": "CURSOR: Re-audited a868572 sync-pages failure (deploy-pages Deployment failed + Node 20 deprecation). Fix already on master as a21d16a (PR #22). Post-merge run 47761740544 green with zero annotations. No workflow redo. Handoff updated."
+    "current_status": "PAGES_DEPLOY_RETRY_READY",
+    "action_required": "KARL_REVIEW_DEPLOY_RETRY_BEFORE_MERGE",
+    "last_agent_run": "GROK: Run 47701244128 failed at deploy-pages with try again later after a good artifact. The next master deploy succeeded on the same pins. Added one deploy-pages retry in pull request 24. config.js stays empty. PR waits for Karl. Not merged."
   }
 }
