@@ -12,7 +12,7 @@ Every agent updates this section at the end of each session.
 
 #### 2026-12-08 — Deploy retry and PR #21 re-check
 
-- Grok Bot read Actions run [47701244128](https://github.com/karllange/argon-autonomous-engine/actions/runs/47701244128) (`a868572`, PR #19 merge). Assemble and artifact upload succeeded. `deploy-pages` then logged `Deployment failed, try again later.` on the first status check. A Node.js 20 warning was printed after that error, during job cleanup. The next master deploy, [47713617543](https://github.com/karllange/argon-autonomous-engine/actions/runs/47713617543) (`b69a102`), succeeded with the same action pins. [47761740544](https://github.com/karllange/argon-autonomous-engine/actions/runs/47761740544) (`a21d16a`, PR #22) also succeeded. Concurrency group `pages` with `cancel-in-progress: false` was already in the workflow. This branch adds one retry of `deploy-pages` after 30 seconds. The secret is still injected only into the Pages copy. `config.js` in git stays empty. The host check on source `config.js` stays.
+- Grok Bot read Actions run [47701244128](https://github.com/karllange/argon-autonomous-engine/actions/runs/47701244128) (`a868572`, PR #19 merge). Assemble and artifact upload succeeded. `deploy-pages` then logged `Deployment failed, try again later.` on the first status check. A Node.js 20 warning was printed after that error, during job cleanup. The next master deploy, [47713617543](https://github.com/karllange/argon-autonomous-engine/actions/runs/47713617543) (`b69a102`), succeeded with the same action pins. [47761740544](https://github.com/karllange/argon-autonomous-engine/actions/runs/47761740544) (`a21d16a`, PR #22) also succeeded. Concurrency group `pages` with `cancel-in-progress: false` was already in the workflow. This branch adds one retry of `deploy-pages` after 30 seconds. Pull request: https://github.com/karllange/argon-autonomous-engine/pull/24 . Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks (none until a push to `master`, because this workflow does not run on pull requests). The secret is still injected only into the Pages copy. `config.js` in git stays empty. The host check on source `config.js` stays.
 - Pull request #21: https://github.com/karllange/argon-autonomous-engine/pull/21 . Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks (no check runs; this workflow runs on push to `master`, not on pull requests). It is behind `master` by 2 commits and conflicts in `AI_HANDOFF.md` and `engine_state.json`. `index.html` and `funnel/index.html` merge. Re-checked with JavaScript off under `/argon-autonomous-engine/`: both guide links returned 200 from `/` and from `/funnel/`. Not ready for a clean manual merge until those two files are resolved. There is no Pages preview for a pull request.
 - Live site from current `master`, not from PR #21: https://karllange.github.io/argon-autonomous-engine/ and https://karllange.github.io/argon-autonomous-engine/funnel/ .
 - A scan of the current tree and of `master` history found no committed deployment URL. Mentions of the Apps Script host are the checks in the workflow and `controller/verify_repo.py`, plus notes that the value was not written down. `config.js` `leadWebhookUrl` is `""`.
@@ -63,7 +63,7 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl reviews `feature/grok/harden-deploy-funnel`. It changes the Pages workflow, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
+- Karl reviews `feature/grok/harden-deploy-funnel` (https://github.com/karllange/argon-autonomous-engine/pull/24). Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks . It changes the Pages workflow, so it waits. Do not merge it from the agent side. Do not enable auto-merge.
 - Pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) is open. Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks . It conflicts with `master` on `AI_HANDOFF.md` and `engine_state.json`. Not ready for a clean manual merge until those are resolved. The guide links were re-checked.
 - PR #22 (Node 24 Pages actions) is merged on `master` as `a21d16a`. Post-merge sync-pages run `47761740544` succeeded with no annotations.
 - `grok/ktt-free-guides-links` is merged on `master` as `b69a102` (pull request #20).
@@ -77,7 +77,7 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl reads pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) and the deploy-retry pull request. Do not merge either from the agent side. PR #21 needs the handoff and `engine_state.json` conflicts resolved first.
+- [Phone-Friendly] Karl reads pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) and pull request #24 (https://github.com/karllange/argon-autonomous-engine/pull/24). Do not merge either from the agent side. PR #21 needs the handoff and `engine_state.json` conflicts resolved first.
 - [Mac/PC Deep Build] After the deploy-retry pull request merges, the next `master` push is the check. Run page: https://github.com/karllange/argon-autonomous-engine/actions/workflows/deploy-funnel.yml .
 
 ### Gemini Review Log
@@ -143,7 +143,7 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 
 ### 2026-12-08 — Grok Bot
 
-- Branch / PR: `feature/grok/harden-deploy-funnel` → `master`. Not merged. Auto-merge is not enabled. Pull request #21: https://github.com/karllange/argon-autonomous-engine/pull/21 . Its checks page: https://github.com/karllange/argon-autonomous-engine/pull/21/checks .
+- Branch / PR: `feature/grok/harden-deploy-funnel` → `master`, https://github.com/karllange/argon-autonomous-engine/pull/24 . Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks . Not merged. Auto-merge is not enabled. Pull request #21: https://github.com/karllange/argon-autonomous-engine/pull/21 . Its checks page: https://github.com/karllange/argon-autonomous-engine/pull/21/checks .
 - Pages checked: PR #21 homepage HTML, JavaScript not run, served under `/argon-autonomous-engine/`. Also the failed and later sync-pages logs. Failed run: https://github.com/karllange/argon-autonomous-engine/actions/runs/47701244128 . Later successes: https://github.com/karllange/argon-autonomous-engine/actions/runs/47713617543 and https://github.com/karllange/argon-autonomous-engine/actions/runs/47761740544 . Live site (current `master`): https://karllange.github.io/argon-autonomous-engine/ and https://karllange.github.io/argon-autonomous-engine/funnel/ . No pull-request Pages preview.
 - Priority findings:
   1. Run `47701244128` failed only at `deploy-pages`, with `Deployment failed, try again later.` Artifact upload had already succeeded, including `.nojekyll` and both guides. The Node.js 20 line was a warning after the error. Run `47713617543` succeeded on the same action pins. This was a transient Pages status, not a bad artifact, a permissions miss, or a cancelled concurrent deploy.

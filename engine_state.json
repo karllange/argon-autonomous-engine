@@ -67,6 +67,6 @@
   "self_healing_flags": {
     "current_status": "PAGES_DEPLOY_RETRY_READY",
     "action_required": "KARL_REVIEW_DEPLOY_RETRY_BEFORE_MERGE",
-    "last_agent_run": "GROK: Run 47701244128 failed at deploy-pages with try again later after a good artifact. The next master deploy succeeded on the same pins. Added one deploy-pages retry. config.js stays empty. PR waits for Karl. Not merged."
+    "last_agent_run": "GROK: Run 47701244128 failed at deploy-pages with try again later after a good artifact. The next master deploy succeeded on the same pins. Added one deploy-pages retry in pull request 24. config.js stays empty. PR waits for Karl. Not merged."
   }
 }
