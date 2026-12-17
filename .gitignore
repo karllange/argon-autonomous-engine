@@ -1,6 +1,7 @@
 # Local secrets. Never commit these.
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 credentials.json

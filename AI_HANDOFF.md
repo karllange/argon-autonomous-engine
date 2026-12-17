@@ -1,6 +1,6 @@
 # AI handoff clipboard
 
-Shared scratch pad for Gemini, Cursor Composer, and Grok Bot. Newest entry in each section goes on top. Do not paste secrets, payment credentials, or PHI. Use placeholder data only.
+Shared scratch pad for Google Antigravity (lead repo execution), Gemini, Cursor Composer, and Claude (legacy Grok Bot entries preserved below for audit history). Newest entry in each section goes on top. Do not paste secrets, payment credentials, or PHI. Use placeholder data only.
 
 ---
 
@@ -9,6 +9,15 @@ Shared scratch pad for Gemini, Cursor Composer, and Grok Bot. Newest entry in ea
 Every agent updates this section at the end of each session.
 
 ### Completed Today
+
+#### 2026-12-16 — Protocol standardization, PR #5 audit, `.env.example`, and GEO/JSON-LD [Dell Windows]
+
+- Google Antigravity standardized `AGENTS.md` and `AI_HANDOFF.md` on branch `antigravity/protocol-geo-standardization` (branched from `origin/master` at `b4f7799`): replaced the Nov 1 agent list and `grok/*`-only branch rule with Google Antigravity as lead repo execution agent alongside Gemini, Cursor Composer, and Claude using `antigravity/*` / feature branch isolation (`antigravity/*`, `feat/*`, `fix/*`, `docs/*`, `cursor/*`; legacy `grok/*` retired); added Dell Windows (`C:\Development\argon-autonomous-engine`, PowerShell) & Mac Mini (`~/Development/argon-autonomous-engine`, zsh) conventions, OneDrive ban, and `PHI_Vault` isolation while preserving all Zero-PHI, Secrets/Stripe, Hybrid Auto-Merge, and copy/identity rules.
+- Audited open PR #5 (`cursor/deploy-stripe-links-pages-4f4a` → `gh-pages`, created 2026-10-19, updated 2026-10-31, commit `57080a5`): confirmed it is obsolete—targets legacy `gh-pages` branch with pre-cleanup ARGON files (`variant-b.html`, `downloads/*.zip`) and Stripe test Payment Links (`buy.stripe.com/test_...`), superseded by `master`'s Kitchen Table Tech free waitlist deployed via GitHub Actions (`.github/workflows/deploy-funnel.yml`). Left unmerged; recommended Karl close PR #5 without merging.
+- Verified `config.js` keeps `leadWebhookUrl: ""`, passes `node --check config.js`, and contains zero exposed secrets or Apps Script URLs. Confirmed `.github/workflows/deploy-funnel.yml` does not copy `.env.example` into the public Pages artifact. Added root `.env.example` (plus `!.env.example` in `.gitignore`) documenting `LEAD_WEBHOOK_URL=` (GitHub Actions secret injected at deploy time only) and confirming `controller/` scripts require no runtime env vars.
+- Added valid Schema.org JSON-LD to `index.html` and `funnel/index.html` (`@graph` with `Organization`, `WebSite`, `WebPage` matching exact visible copy, byte-for-byte identical, zero prices or checkout CTAs) and to both beginner guides (`guides/first-15-minute-ai-morning-routine.html` and `guides/spot-fake-ai-tools.html`: `Article` + `BreadcrumbList`). Verified `llms.txt`, `robots.txt`, and `sitemap.xml` match all live public URLs cleanly with zero discrepancies.
+- Local verification passed: JSON-LD parsed cleanly across all 4 HTML files, `index.html` vs `funnel/index.html` byte parity confirmed, `node --check config.js` and source `config.js` workflow regex checks passed, `.github/workflows/deploy-funnel.yml` YAML parsed cleanly, and simulated Pages assembly into an external temp directory confirmed clean public output without `.env.example`.
+- PR changes served HTML (`index.html`, `funnel/index.html`, `guides/*.html`), so it stays open for Karl's 1-tap approval. Not merged. Auto-merge not enabled.
 
 #### 2026-12-08 — PR #21 notes reconciled with master
 
@@ -77,13 +86,14 @@ Every agent updates this section at the end of each session.
 
 ### Pending Tasks
 
-- Karl reviews `grok/ktt-guide-links-relative` (https://github.com/karllange/argon-autonomous-engine/pull/21). Checks: https://github.com/karllange/argon-autonomous-engine/pull/21/checks . It changes served HTML, so it waits. Do not merge it from the agent side. Do not enable auto-merge. The `AI_HANDOFF.md` and `engine_state.json` conflicts with `master` are resolved on this branch. The guide links were re-checked.
-- Pull request #24 (`feature/grok/harden-deploy-funnel`, https://github.com/karllange/argon-autonomous-engine/pull/24) is merged on `master` as `1739905`. The one `deploy-pages` retry is on this branch through that merge. Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks .
+- Karl reviews and 1-tap approves the `antigravity/protocol-geo-standardization` PR against `master` (updates served HTML with Schema.org JSON-LD alongside `AGENTS.md`, `AI_HANDOFF.md`, `.env.example`, and `.gitignore`; gated under Hybrid Auto-Merge Rule 2 — do not merge from the agent side).
+- Karl closes obsolete open PR #5 (`cursor/deploy-stripe-links-pages-4f4a` → `gh-pages`, https://github.com/karllange/argon-autonomous-engine/pull/5) without merging (legacy `gh-pages` branch and pre-cleanup ARGON Stripe test links superseded by `master` Kitchen Table Tech waitlist deployed via GitHub Actions).
+- Pull request #21 (`grok/ktt-guide-links-relative`, https://github.com/karllange/argon-autonomous-engine/pull/21) is merged on `master` as `b4f7799`.
+- Pull request #24 (`feature/grok/harden-deploy-funnel`, https://github.com/karllange/argon-autonomous-engine/pull/24) is merged on `master` as `1739905`. The one `deploy-pages` retry is on `master`. Checks: https://github.com/karllange/argon-autonomous-engine/pull/24/checks .
 - PR #22 (Node 24 Pages actions) is merged on `master` as `a21d16a`. Post-merge sync-pages run `47761740544` succeeded with no annotations.
 - `grok/ktt-free-guides-links` is merged on `master` as `b69a102` (pull request #20).
 - `grok/ktt-funnel-keepers` is merged on `master` as `a868572` (pull request #19). Its sync-pages run failed; Free Guides merge and PR #22 both redeployed successfully afterward.
 - PR #18 (Kitchen Table Tech rebrand) is merged on `master` as `7cda7a4`.
-- Open PR #5 targets `gh-pages` and is unmerged. This work does not include it.
 - Repository secret `LEAD_WEBHOOK_URL` is already used by the live workflow (inject succeeded on the failed and successful runs). Keep it out of git and out of this file. `config.js` `leadWebhookUrl` remains empty. `mode` remains `"sandbox"`. The deployed `config.js` is public to anyone who loads the site.
 - Karl's decisions before live Stripe: refund policy text, live Payment Links, and pricing for the new training.
 - `kit-draft/` is a draft and is not linked from the site or published to Pages. It is not ready as a paid deliverable.
@@ -91,8 +101,8 @@ Every agent updates this section at the end of each session.
 
 ### Next Immediate Micro-Step
 
-- [Phone-Friendly] Karl reads pull request #21 (https://github.com/karllange/argon-autonomous-engine/pull/21) and opens the homepage and `/funnel/` with JavaScript off to confirm both Free Guides links. The handoff and `engine_state.json` conflicts are resolved. The pull request changes served HTML, so it stays open. Do not merge it from the agent side. Pull request #24 is already merged.
-- [Mac/PC Deep Build] Pull request #24 is on `master` as `1739905`. The next push to `master`, including a merge of pull request #21, is the Pages check. Run page: https://github.com/karllange/argon-autonomous-engine/actions/workflows/deploy-funnel.yml . Do not paste `LEAD_WEBHOOK_URL` into the repo.
+- [Phone-Friendly] Karl reviews and 1-tap approves the `antigravity/protocol-geo-standardization` PR (served HTML JSON-LD + protocol standardization + `.env.example`), and closes obsolete PR #5 (https://github.com/karllange/argon-autonomous-engine/pull/5) without merging. The PR changes served HTML, so it stays open until Karl approves.
+- [Mac/PC Deep Build] After merging `antigravity/protocol-geo-standardization` to `master`, verify the GitHub Actions `Sync Funnel to GitHub Pages` run (https://github.com/karllange/argon-autonomous-engine/actions/workflows/deploy-funnel.yml) finishes green and inspect live JSON-LD + `llms.txt` / `sitemap.xml` on `https://karllange.github.io/argon-autonomous-engine/`. Do not paste `LEAD_WEBHOOK_URL` into the repo.
 
 ### Gemini Review Log
 
@@ -100,9 +110,9 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 
 ---
 
-## Section 1: Active Blueprint Status (Gemini + Cursor Composer)
+## Section 1: Active Blueprint Status (Google Antigravity + Gemini + Cursor Composer + Claude)
 
-**Who writes this:** Gemini (blueprint, architecture, funnel strategy, task queue) and Cursor Composer (what was implemented on a local branch).
+**Who writes this:** Google Antigravity (lead repo execution), Gemini (blueprint, architecture, funnel strategy, task queue), Cursor Composer (what was implemented on a local branch), and Claude (technical review & copy compliance).
 
 ### Entry template
 
@@ -113,6 +123,12 @@ For this repo, Gemini review entries stay in **Section 2** below, under entries 
 - Branch / PR:
 - Open questions for the other agents:
 ```
+
+### 2026-12-16 — Google Antigravity [Dell Windows]
+- Blueprint status: Kitchen Table Tech free waitlist mode unchanged on `master` (`b4f7799`). `config.js` keeps `mode: "sandbox"` and `leadWebhookUrl: ""` (secret `LEAD_WEBHOOK_URL` injected only into the ephemeral Pages artifact by `.github/workflows/deploy-funnel.yml`). No prices or checkout buttons on served pages.
+- What changed: Standardized `AGENTS.md` and `AI_HANDOFF.md` for Google Antigravity lead execution, `antigravity/*` / feature branch isolation (retiring `grok/*`), and Dell Windows / Mac Mini cross-platform rules (OneDrive ban, `PHI_Vault` isolation). Audited open PR #5 (`gh-pages`) as obsolete and recommended Karl close it without merging. Added `.env.example` (plus `!.env.example` in `.gitignore`) documenting `LEAD_WEBHOOK_URL=` and verified it is excluded from the Pages artifact. Added validated Schema.org JSON-LD (`Organization`/`WebSite`/`WebPage` on byte-identical `index.html` and `funnel/index.html`; `Article` + `BreadcrumbList` on both `guides/*.html` pages) and confirmed `llms.txt`, `robots.txt`, and `sitemap.xml` URL alignment.
+- Branch / PR: `antigravity/protocol-geo-standardization` → `master` (gated: served HTML changes require Karl's 1-tap approval; not merged).
+- Open questions for the other agents: None. Waiting on Karl to approve/merge this PR and close obsolete PR #5.
 
 ### 2026-12-06 — Cursor Composer
 - Blueprint status: Waitlist mode unchanged. `mode` remains `"sandbox"`. Lead webhook still injected at deploy time only.
