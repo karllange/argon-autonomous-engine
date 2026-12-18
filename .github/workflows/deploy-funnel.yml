@@ -27,7 +27,8 @@ jobs:
         uses: actions/checkout@v5
 
       # Public artifact: config.js, the homepage (also at /funnel/),
-      # the beginner guides, robots.txt, sitemap.xml, and llms.txt.
+      # the beginner guides, robots.txt, sitemap.xml, llms.txt,
+      # .well-known/agent.json, and .nojekyll.
       # Not public: engine_state.json, AGENTS.md, AI_HANDOFF.md, marketing/,
       # controller/, scout/, creatives/, vault_product/, kit-draft/, .cursor/,
       # market intel.
@@ -51,7 +52,7 @@ jobs:
           PUBLIC_DIR: ${{ runner.temp }}/argon-public
         run: |
           set -euo pipefail
-          mkdir -p "$PUBLIC_DIR/funnel" "$PUBLIC_DIR/guides"
+          mkdir -p "$PUBLIC_DIR/funnel" "$PUBLIC_DIR/guides" "$PUBLIC_DIR/.well-known"
           cp -f config.js "$PUBLIC_DIR/config.js"
           cp -f funnel/index.html "$PUBLIC_DIR/funnel/index.html"
           cp -f funnel/index.html "$PUBLIC_DIR/index.html"
@@ -59,7 +60,8 @@ jobs:
           cp -f robots.txt "$PUBLIC_DIR/robots.txt"
           cp -f sitemap.xml "$PUBLIC_DIR/sitemap.xml"
           cp -f llms.txt "$PUBLIC_DIR/llms.txt"
-          touch "$PUBLIC_DIR/.nojekyll"
+          cp -f .well-known/agent.json "$PUBLIC_DIR/.well-known/agent.json"
+          cp -f .nojekyll "$PUBLIC_DIR/.nojekyll"
 
           python3 - << 'PY'
           import json

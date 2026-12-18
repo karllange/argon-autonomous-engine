@@ -1,0 +1,64 @@
+{
+  "name": "Kitchen Table Tech",
+  "description": "Free beginner guides for everyday computer and AI tasks from Realistic Solutions, Inc. No coding required. Course access is currently on a free waitlist with no pricing or checkout on these pages.",
+  "url": "https://karllange.github.io/argon-autonomous-engine/",
+  "version": "1.0.0",
+  "documentationUrl": "https://karllange.github.io/argon-autonomous-engine/llms.txt",
+  "provider": {
+    "organization": "Realistic Solutions, Inc.",
+    "url": "https://realistichq.com/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/html",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "ai-morning-routine-guide",
+      "name": "Your First 15-Minute AI Morning Routine",
+      "description": "Plain-English beginner guide for organizing inbox, calendar, and daily priorities without coding or connecting accounts.",
+      "url": "https://karllange.github.io/argon-autonomous-engine/guides/first-15-minute-ai-morning-routine.html",
+      "tags": [
+        "beginner-guide",
+        "morning-routine",
+        "no-code"
+      ]
+    },
+    {
+      "id": "spot-fake-ai-tools-guide",
+      "name": "How to Spot Fake AI Tools vs. Real Time-Savers",
+      "description": "A beginner checklist for evaluating AI tools before creating an account or paying for software.",
+      "url": "https://karllange.github.io/argon-autonomous-engine/guides/spot-fake-ai-tools.html",
+      "tags": [
+        "beginner-guide",
+        "ai-safety",
+        "checklist"
+      ]
+    },
+    {
+      "id": "free-waitlist",
+      "name": "Kitchen Table Tech Free Waitlist",
+      "description": "Free waitlist signup page for upcoming self-paced Kitchen Table Tech beginner modules.",
+      "url": "https://karllange.github.io/argon-autonomous-engine/",
+      "tags": [
+        "waitlist",
+        "self-paced",
+        "beginner-ai"
+      ]
+    }
+  ],
+  "links": {
+    "homepage": "https://karllange.github.io/argon-autonomous-engine/",
+    "llms": "https://karllange.github.io/argon-autonomous-engine/llms.txt",
+    "llmsRelative": "/llms.txt",
+    "sitemap": "https://karllange.github.io/argon-autonomous-engine/sitemap.xml"
+  }
+}

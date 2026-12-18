@@ -10,6 +10,13 @@ Every agent updates this section at the end of each session.
 
 ### Completed Today
 
+#### 2026-12-18 — Add `.well-known/agent.json` and root `.nojekyll` [Dell Windows]
+
+- Google Antigravity branched `fix/add-agent-json` cleanly from `origin/master` (`4a406c0`). Not merged or pushed to `master`.
+- Added `.well-known/agent.json` pointing to `https://karllange.github.io/argon-autonomous-engine/` and referencing `/llms.txt` (`https://karllange.github.io/argon-autonomous-engine/llms.txt`), strictly waitlist-only with zero pricing/checkout claims and zero PHI.
+- Added root `.nojekyll` so GitHub Pages serves `.well-known/` without Jekyll dot-directory filtering, and updated `.github/workflows/deploy-funnel.yml` (`Assemble public site`) to copy `.well-known/agent.json` and `.nojekyll` into the Pages artifact alongside existing `include-hidden-files: true`.
+- Touches `.github/workflows/deploy-funnel.yml`, so waits for Karl's 1-tap PR approval under Hybrid Auto-Merge Rule #2.
+
 #### 2026-12-16 — Protocol standardization, PR #5 audit, `.env.example`, and GEO/JSON-LD [Dell Windows]
 
 - Google Antigravity standardized `AGENTS.md` and `AI_HANDOFF.md` on branch `antigravity/protocol-geo-standardization` (branched from `origin/master` at `b4f7799`): replaced the Nov 1 agent list and `grok/*`-only branch rule with Google Antigravity as lead repo execution agent alongside Gemini, Cursor Composer, and Claude using `antigravity/*` / feature branch isolation (`antigravity/*`, `feat/*`, `fix/*`, `docs/*`, `cursor/*`; legacy `grok/*` retired); added Dell Windows (`C:\Development\argon-autonomous-engine`, PowerShell) & Mac Mini (`~/Development/argon-autonomous-engine`, zsh) conventions, OneDrive ban, and `PHI_Vault` isolation while preserving all Zero-PHI, Secrets/Stripe, Hybrid Auto-Merge, and copy/identity rules.
